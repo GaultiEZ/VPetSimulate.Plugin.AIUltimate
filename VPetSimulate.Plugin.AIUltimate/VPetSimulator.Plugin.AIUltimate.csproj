@@ -1,0 +1,103 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <NoWarn>$(NoWarn);NU1605</NoWarn>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+	  <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+	
+
+  <!-- 修复：把 SayIt 放进了正确的 ItemGroup 里 -->
+  <ItemGroup>
+    <PackageReference Include="NAudio.Core" Version="2.2.1" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="icon\Baidu.png" />
+    <None Remove="icon\default.png" />
+    <None Remove="icon\DP.png" />
+    <None Remove="icon\gemini.png" />
+    <None Remove="icon\glm.png" />
+    <None Remove="icon\grok.PNG" />
+    <None Remove="icon\huoshan.png" />
+    <None Remove="icon\minimax.png" />
+    <None Remove="icon\moonshot.png" />
+    <None Remove="icon\ollama.png" />
+    <None Remove="icon\openai.png" />
+    <None Remove="icon\qwen.png" />
+    <None Remove="icon\wenxin.png" />
+    <None Remove="Sounds\history.MP3" />
+    <None Remove="Views\thestar.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="icon\Baidu.png" />
+    <Resource Include="icon\DP.png" />
+    <Resource Include="icon\gemini.png" />
+    <Resource Include="icon\glm.png" />
+    <Resource Include="icon\grok.PNG" />
+    <Resource Include="icon\huoshan.png" />
+    <Resource Include="icon\minimax.png" />
+    <Resource Include="icon\moonshot.png" />
+    <Resource Include="icon\ollama.png" />
+    <Resource Include="icon\openai.png" />
+    <Resource Include="icon\qwen.png" />
+    <Resource Include="icon\wenxin.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="icon\default.png" />
+    <Resource Include="Tools\Models.json" />
+  </ItemGroup>
+
+  <!-- 引用本地 DLL -->
+  <ItemGroup>
+    <Reference Include="GLAIStudio.AINetSupportCSS">
+      <HintPath>..\..\GLAIStudio.AINetSupportCSS\GLAIStudio.AINetSupportCSS\bin\Debug\net8.0\GLAIStudio.AINetSupportCSS.dll</HintPath>
+    </Reference>
+    <!-- 移除了 System.Speech 的绝对路径，交由 NuGet 管理 -->
+    
+    <Reference Include="VPet-Simulator.Core">
+      <HintPath>..\..\MainProject\VPet\VPet-Simulator.Windows\bin\x64\Debug\net8.0-windows\VPet-Simulator.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="VPet-Simulator.Windows">
+      <HintPath>..\..\MainProject\VPet\VPet-Simulator.Windows\bin\x64\Debug\net8.0-windows\VPet-Simulator.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="VPet-Simulator.Windows.Interface">
+      <HintPath>..\..\MainProject\VPet\VPet-Simulator.Windows\bin\x64\Debug\net8.0-windows\VPet-Simulator.Windows.Interface.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <!-- NuGet 包引用 -->
+  <ItemGroup>
+    <PackageReference Include="LinePutScript" Version="1.11.9" />
+    <PackageReference Include="LinePutScript.LinePut" Version="1.1.6" />
+    <PackageReference Include="LinePutScript.Localization.WPF" Version="1.0.7" />
+    <PackageReference Include="Panuon.WPF" Version="1.1.3" />
+    <PackageReference Include="Panuon.WPF.UI" Version="1.2.4.10" />
+    <PackageReference Include="SharpDX.Direct3D11" Version="4.2.0" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.8" />
+    <PackageReference Include="System.Speech" Version="11.0.0" />
+    <PackageReference Include="System.Text.Json" Version="8.0.6" />
+    
+	  <PackageReference Include="System.Text.Encodings.Web" Version="8.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Views\thestar.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Sounds\" />
+  </ItemGroup>
+
+</Project>

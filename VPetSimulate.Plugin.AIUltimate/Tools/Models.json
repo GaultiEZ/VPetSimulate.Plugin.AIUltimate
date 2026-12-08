@@ -1,0 +1,471 @@
+[
+    {
+        "ModelName": "gpt-6-astra",
+        "Company": "OpenAI",
+        "EndPoint": "https://api.openai.com/v1",
+        "ContentLen": 1050000,
+        "MaxLen": 1050000
+    },
+    {
+        "ModelName": "gpt-6.1-sol",
+        "Company": "OpenAI",
+        "EndPoint": "https://api.openai.com/v1",
+        "ContentLen": 1050000,
+        "MaxLen": 1050000
+    },
+    {
+        "ModelName": "gpt-6-luna",
+        "Company": "OpenAI",
+        "EndPoint": "https://api.openai.com/v1",
+        "ContentLen": 1050000,
+        "MaxLen": 1050000
+    },
+    {
+        "ModelName": "gpt-5.5",
+        "Company": "OpenAI",
+        "EndPoint": "https://api.openai.com/v1",
+        "ContentLen": 400000,
+        "MaxLen": 400000
+    },
+    {
+        "ModelName": "gpt-5.6-cyber",
+        "Company": "OpenAI",
+        "EndPoint": "https://api.openai.com/v1",
+        "ContentLen": 400000,
+        "MaxLen": 400000
+    },
+    {
+        "ModelName": "gpt-5.4-mini",
+        "Company": "OpenAI",
+        "EndPoint": "https://api.openai.com/v1",
+        "ContentLen": 200000,
+        "MaxLen": 200000
+    },
+    {
+        "ModelName": "deepseek-v4-pro",
+        "Company": "DeepSeek",
+        "EndPoint": "https://api.deepseek.com",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "deepseek-flash",
+        "Company": "DeepSeek",
+        "EndPoint": "https://api.deepseek.com",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "deepseek-r1",
+        "Company": "DeepSeek",
+        "EndPoint": "https://api.deepseek.com",
+        "ContentLen": 128000,
+        "MaxLen": 128000
+    },
+    {
+        "ModelName": "kimi-k3.1-pro",
+        "Company": "Moonshot",
+        "EndPoint": "https://api.moonshot.cn/v1",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "kimi-k3",
+        "Company": "Moonshot",
+        "EndPoint": "https://api.moonshot.cn/v1",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "kimi-k2.7-code",
+        "Company": "Moonshot",
+        "EndPoint": "https://api.moonshot.cn/v1",
+        "ContentLen": 256000,
+        "MaxLen": 256000
+    },
+    {
+        "ModelName": "kimi-k2.6",
+        "Company": "Moonshot",
+        "EndPoint": "https://api.moonshot.cn/v1",
+        "ContentLen": 256000,
+        "MaxLen": 256000
+    },
+    {
+        "ModelName": "glm-5.3",
+        "Company": "BigModel",
+        "EndPoint": "https://open.bigmodel.cn/api/paas/v4",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "glm-5.3-flash",
+        "Company": "BigModel",
+        "EndPoint": "https://open.bigmodel.cn/api/paas/v4",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "glm-5.3-flashx",
+        "Company": "BigModel",
+        "EndPoint": "https://open.bigmodel.cn/api/paas/v4",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "glm-5v-turbo",
+        "Company": "BigModel",
+        "EndPoint": "https://open.bigmodel.cn/api/paas/v4",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "glm-4.7",
+        "Company": "BigModel",
+        "EndPoint": "https://open.bigmodel.cn/api/paas/v4",
+        "ContentLen": 200000,
+        "MaxLen": 200000
+    },
+    {
+        "ModelName": "doubao-seed-evolving",
+        "Company": "ByteDance",
+        "EndPoint": "https://ark.cn-beijing.volces.com/api/v3",
+        "ContentLen": 1024000,
+        "MaxLen": 1024000
+    },
+    {
+        "ModelName": "doubao-seed-2.1-pro-260628",
+        "Company": "ByteDance",
+        "EndPoint": "https://ark.cn-beijing.volces.com/api/v3",
+        "ContentLen": 256000,
+        "MaxLen": 256000
+    },
+    {
+        "ModelName": "doubao-seed-2.1-turbo-260628",
+        "Company": "ByteDance",
+        "EndPoint": "https://ark.cn-beijing.volces.com/api/v3",
+        "ContentLen": 256000,
+        "MaxLen": 256000
+    },
+    {
+        "ModelName": "doubao-seed-character-260628",
+        "Company": "ByteDance",
+        "EndPoint": "https://ark.cn-beijing.volces.com/api/v3",
+        "ContentLen": 256000,
+        "MaxLen": 256000
+    },
+    {
+        "ModelName": "qwen3.8-max",
+        "Company": "Aliyun",
+        "EndPoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "qwen3.7-max",
+        "Company": "Aliyun",
+        "EndPoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "qwen3.5-flash",
+        "Company": "Aliyun",
+        "EndPoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "qwen3-max-thinking",
+        "Company": "Aliyun",
+        "EndPoint": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "ERNIE-5.1",
+        "Company": "Baidu",
+        "EndPoint": "https://qianfan.baidubce.com/v2",
+        "ContentLen": 128000,
+        "MaxLen": 128000
+    },
+    {
+        "ModelName": "ERNIE-5.0",
+        "Company": "Baidu",
+        "EndPoint": "https://qianfan.baidubce.com/v2",
+        "ContentLen": 128000,
+        "MaxLen": 128000
+    },
+    {
+        "ModelName": "ERNIE-4.5-Turbo-128K",
+        "Company": "Baidu",
+        "EndPoint": "https://qianfan.baidubce.com/v2",
+        "ContentLen": 128000,
+        "MaxLen": 128000
+    },
+    {
+        "ModelName": "ERNIE-Speed",
+        "Company": "Baidu",
+        "EndPoint": "https://qianfan.baidubce.com/v2",
+        "ContentLen": 8000,
+        "MaxLen": 8000
+    },
+    {
+        "ModelName": "ERNIE-Lite",
+        "Company": "Baidu",
+        "EndPoint": "https://qianfan.baidubce.com/v2",
+        "ContentLen": 8000,
+        "MaxLen": 8000
+    },
+    {
+        "ModelName": "ERNIE-X1.1",
+        "Company": "Baidu",
+        "EndPoint": "https://qianfan.baidubce.com/v2",
+        "ContentLen": 64000,
+        "MaxLen": 64000
+    },
+    {
+        "ModelName": "MiniMax-M3.1-Flash",
+        "Company": "MiniMax",
+        "EndPoint": "https://api.minimax.chat/v1",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "MiniMax-M3",
+        "Company": "MiniMax",
+        "EndPoint": "https://api.minimax.chat/v1",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "MiniMax-Hailuo-2.3",
+        "Company": "MiniMax",
+        "EndPoint": "https://api.minimax.chat/v1",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "gemini-4-argon",
+        "Company": "Google",
+        "EndPoint": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "ContentLen": 2000000,
+        "MaxLen": 2000000
+    },
+    {
+        "ModelName": "gemini-3.8-flash",
+        "Company": "Google",
+        "EndPoint": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "ContentLen": 1048576,
+        "MaxLen": 1048576
+    },
+    {
+        "ModelName": "gemini-3.8-flash-lite",
+        "Company": "Google",
+        "EndPoint": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "ContentLen": 1048576,
+        "MaxLen": 1048576
+    },
+    {
+        "ModelName": "gemini-3.5-flash",
+        "Company": "Google",
+        "EndPoint": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "ContentLen": 1048576,
+        "MaxLen": 1048576
+    },
+    {
+        "ModelName": "gemini-omni-flash",
+        "Company": "Google",
+        "EndPoint": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "ContentLen": 1048576,
+        "MaxLen": 1048576
+    },
+    {
+        "ModelName": "grok-4.7",
+        "Company": "xAI",
+        "EndPoint": "https://api.x.ai/v1",
+        "ContentLen": 500000,
+        "MaxLen": 500000
+    },
+    {
+        "ModelName": "grok-4.6",
+        "Company": "xAI",
+        "EndPoint": "https://api.x.ai/v1",
+        "ContentLen": 2000000,
+        "MaxLen": 2000000
+    },
+    {
+        "ModelName": "grok-4.3",
+        "Company": "xAI",
+        "EndPoint": "https://api.x.ai/v1",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "grok-4.1-fast-reasoning",
+        "Company": "xAI",
+        "EndPoint": "https://api.x.ai/v1",
+        "ContentLen": 2000000,
+        "MaxLen": 2000000
+    },
+    {
+        "ModelName": "grok-code-fast-1",
+        "Company": "xAI",
+        "EndPoint": "https://api.x.ai/v1",
+        "ContentLen": 256000,
+        "MaxLen": 256000
+    },
+    {
+        "ModelName": "claude-fable-5.1",
+        "Company": "Anthropic",
+        "EndPoint": "https://api.anthropic.com",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "claude-opus-5.5",
+        "Company": "Anthropic",
+        "EndPoint": "https://api.anthropic.com",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "claude-sonnet-5.5",
+        "Company": "Anthropic",
+        "EndPoint": "https://api.anthropic.com",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "claude-haiku-5.5",
+        "Company": "Anthropic",
+        "EndPoint": "https://api.anthropic.com",
+        "ContentLen": 200000,
+        "MaxLen": 200000
+    },
+    {
+        "ModelName": "claude-opus-4.8",
+        "Company": "Anthropic",
+        "EndPoint": "https://api.anthropic.com",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "llama-4-scout-17b-16e-instruct",
+        "Company": "Meta",
+        "EndPoint": "https://api.llama.com/compat/v1",
+        "ContentLen": 10000000,
+        "MaxLen": 10000000
+    },
+    {
+        "ModelName": "llama-4-maverick-17b-128e-instruct",
+        "Company": "Meta",
+        "EndPoint": "https://api.llama.com/compat/v1",
+        "ContentLen": 256000,
+        "MaxLen": 256000
+    },
+    {
+        "ModelName": "llama-3.3-70b-instruct",
+        "Company": "Meta",
+        "EndPoint": "https://api.llama.com/compat/v1",
+        "ContentLen": 128000,
+        "MaxLen": 128000
+    },
+    {
+        "ModelName": "mistral-large-4",
+        "Company": "Mistral",
+        "EndPoint": "https://api.mistral.ai",
+        "ContentLen": 131072,
+        "MaxLen": 131072
+    },
+    {
+        "ModelName": "mistral-medium-3.5",
+        "Company": "Mistral",
+        "EndPoint": "https://api.mistral.ai",
+        "ContentLen": 256000,
+        "MaxLen": 256000
+    },
+    {
+        "ModelName": "mistral-small-4",
+        "Company": "Mistral",
+        "EndPoint": "https://api.mistral.ai",
+        "ContentLen": 256000,
+        "MaxLen": 256000
+    },
+    {
+        "ModelName": "devstral-2-123b",
+        "Company": "Mistral",
+        "EndPoint": "https://api.mistral.ai",
+        "ContentLen": 131072,
+        "MaxLen": 131072
+    },
+    {
+        "ModelName": "magistral-small-2509",
+        "Company": "Mistral",
+        "EndPoint": "https://api.mistral.ai",
+        "ContentLen": 131072,
+        "MaxLen": 131072
+    },
+    {
+        "ModelName": "command-a-plus-05-2026",
+        "Company": "Cohere",
+        "EndPoint": "https://api.cohere.com/compatibility/v1",
+        "ContentLen": 200000,
+        "MaxLen": 200000
+    },
+    {
+        "ModelName": "command-a",
+        "Company": "Cohere",
+        "EndPoint": "https://api.cohere.com/compatibility/v1",
+        "ContentLen": 288000,
+        "MaxLen": 288000
+    },
+    {
+        "ModelName": "command-r7b-12-2024",
+        "Company": "Cohere",
+        "EndPoint": "https://api.cohere.com/compatibility/v1",
+        "ContentLen": 128000,
+        "MaxLen": 128000
+    },
+    {
+        "ModelName": "north-mini-code-1-0",
+        "Company": "Cohere",
+        "EndPoint": "https://api.cohere.com/compatibility/v1",
+        "ContentLen": 256000,
+        "MaxLen": 256000
+    },
+    {
+        "ModelName": "sonar-pro",
+        "Company": "Perplexity",
+        "EndPoint": "https://api.perplexity.ai",
+        "ContentLen": 200000,
+        "MaxLen": 200000
+    },
+    {
+        "ModelName": "sonar-reasoning-pro",
+        "Company": "Perplexity",
+        "EndPoint": "https://api.perplexity.ai",
+        "ContentLen": 128000,
+        "MaxLen": 128000
+    },
+    {
+        "ModelName": "sonar-deep-research",
+        "Company": "Perplexity",
+        "EndPoint": "https://api.perplexity.ai",
+        "ContentLen": 128000,
+        "MaxLen": 128000
+    },
+    {
+        "ModelName": "perplexity/kimi-k3",
+        "Company": "Perplexity",
+        "EndPoint": "https://api.perplexity.ai",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    },
+    {
+        "ModelName": "perplexity/glm-5.3",
+        "Company": "Perplexity",
+        "EndPoint": "https://api.perplexity.ai",
+        "ContentLen": 1000000,
+        "MaxLen": 1000000
+    }
+]

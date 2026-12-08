@@ -1,0 +1,36 @@
+<UserControl x:Class="VPetSimulator.Plugin.AIUltimate.Views.Controler.ChatHistoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ll="clr-namespace:LinePutScript.Localization.WPF;assembly=LinePutScript.Localization.WPF"
+             xmlns:local="clr-namespace:VPetSimulator.Plugin.AIUltimate.Views.Controler"
+             Background="#0B0E14">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="{ll:Str 与她的所有回忆}" Foreground="#C0A062" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,25,0,15">
+            <TextBlock.Effect>
+                <DropShadowEffect Color="#C0A062" BlurRadius="15" ShadowDepth="0" Opacity="0.5"/>
+            </TextBlock.Effect>
+        </TextBlock>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Name="ChatScrollViewer">
+            <ItemsControl Name="ChatList" Margin="20,10,20,40">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <local:MessageBubble Message="{Binding}" Margin="0,10">
+                            <local:MessageBubble.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="修改消息" Click="EditMessage_Click"/>
+                                    <MenuItem Header="删除消息" Click="DeleteMessage_Click" Foreground="Red"/>
+                                </ContextMenu>
+                            </local:MessageBubble.ContextMenu>
+                        </local:MessageBubble>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

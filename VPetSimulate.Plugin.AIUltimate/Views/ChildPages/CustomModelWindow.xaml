@@ -1,0 +1,240 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VPetSimulator.Plugin.AIUltimate.Views.ChildPages.CustomModelWindow"
+        xmlns:ll="clr-namespace:LinePutScript.Localization.WPF;assembly=LinePutScript.Localization.WPF"
+        Width="680" Height="550"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Title="{ll:Str 自定义模型配置}">
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/VPetSimulator.Plugin.AIUltimate;component/Tools/StyleDIC.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="RoundedTextBoxStyle" TargetType="{x:Type TextBox}">
+                <Setter Property="Foreground" Value="#FF7B7B7B" />
+                <Setter Property="FontStyle" Value="Italic" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Padding" Value="8,0" />
+                <Setter Property="Background" Value="#FFFFFFFF" />
+                <Setter Property="BorderBrush" Value="#FFE0E0E0" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TextBox}">
+                            <Border Name="border"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="2">
+                                <ScrollViewer Name="PART_ContentHost" Margin="0" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="UIElement.IsFocused" Value="True">
+                                    <Setter Property="BorderBrush" Value="#FF0078D7" />
+                                    <Setter Property="Foreground" Value="#FF000000" />
+                                    <Setter Property="FontStyle" Value="Normal" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="CompactLabel" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Foreground" Value="#FF666666" />
+                <Setter Property="Margin" Value="0,0,0,4" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+            </Style>
+
+            <Style x:Key="MinimalButtonStyle" TargetType="{x:Type Button}">
+                <Setter Property="Background" Value="#FFFFFFFF"/>
+                <Setter Property="BorderBrush" Value="#FFD0D0D0"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Foreground" Value="#FF333333"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="Padding" Value="12,6"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#FFF8F8F8"/>
+                                    <Setter Property="BorderBrush" Value="#FFB0B0B0"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#FFEEEEEE"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+
+    <Grid Background="#FFFFFFFF" Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+            <RowDefinition Height="Auto" />
+
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+            <TextBlock FontSize="18" FontWeight="SemiBold" Text="{ll:Str 自定义模型配置}"
+                       Foreground="#FF222222" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Style="{StaticResource CompactLabel}" Text="{ll:Str 模型型号}" />
+                <TextBox Text="{Binding ModelName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource RoundedTextBoxStyle}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Style="{StaticResource CompactLabel}" Text="{ll:Str 公司提供商}" />
+                <TextBox Text="{Binding Company, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource RoundedTextBoxStyle}" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Style="{StaticResource CompactLabel}" Text="{ll:Str API 端点}" />
+                <TextBox Text="{Binding EndPoint, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource RoundedTextBoxStyle}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Style="{StaticResource CompactLabel}" Text="{ll:Str API 密钥}" />
+                <TextBox Text="{Binding ApiKey, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource RoundedTextBoxStyle}" />
+            </StackPanel>
+        </Grid>
+
+        <Grid Grid.Row="3" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="8" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Style="{StaticResource CompactLabel}" Text="{ll:Str 最大Token}" />
+                <TextBox Text="{Binding MaxToken, UpdateSourceTrigger=LostFocus}" Style="{StaticResource RoundedTextBoxStyle}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+                <TextBlock Style="{StaticResource CompactLabel}" Text="{ll:Str 上下文长度}" />
+                <TextBox Text="{Binding ContentLen, UpdateSourceTrigger=LostFocus}" Style="{StaticResource RoundedTextBoxStyle}" />
+            </StackPanel>
+            <StackPanel Grid.Column="4">
+                <TextBlock Style="{StaticResource CompactLabel}" Text="{ll:Str 温度}" />
+                <TextBox Text="{Binding Temp, UpdateSourceTrigger=LostFocus}" Style="{StaticResource RoundedTextBoxStyle}" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="5" Background="#FFF8F8F8" CornerRadius="4" Padding="12" Margin="0,0,0,15"
+                BorderBrush="#FFE8E8E8" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="{ll:Str 自定义参数 (Key-Value)}" FontWeight="SemiBold" FontSize="12" Foreground="#FF666666" Margin="0,0,0,10"/>
+
+                <ItemsControl ItemsSource="{Binding CustomParameters}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBox Grid.Column="0" Text="{Binding Key, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource RoundedTextBoxStyle}" IsReadOnly="True" Background="#F5F5F5" Foreground="#333333" ToolTip="{ll:Str 键名不可直接修改，请删除后重新添加}"/>
+
+                                <TextBox Grid.Column="2" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource RoundedTextBoxStyle}" Foreground="#333333" />
+                                <Button Grid.Column="3" Content="✕" Width="32" Height="32" Margin="8,0,0,0" Background="Transparent" BorderThickness="0" Foreground="#FFE74C3C" Cursor="Hand" Click="RemoveParamButton_Click" Tag="{Binding}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Grid Margin="0,5,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox Grid.Column="0" Name="NewParamKeyTB" Style="{StaticResource RoundedTextBoxStyle}" ToolTip="{ll:Str 例如 : thinking}"/>
+                    <TextBox Grid.Column="2" Name="NewParamValueTB" Style="{StaticResource RoundedTextBoxStyle}" ToolTip="{ll:Str 例如 : true}"/>
+                    <Button Grid.Column="3" Content="{ll:Str 添加}" Width="60" Height="32" Margin="8,0,0,0" Style="{StaticResource MinimalButtonStyle}" Click="AddParamButton_Click"/>
+                </Grid>
+
+                <TextBlock Text="{ll:Str JSON 实时预览}" FontWeight="SemiBold" FontSize="12" Foreground="#FF666666" Margin="0,12,0,6"/>
+                <TextBox Text="{Binding JsonPreview, Mode=OneWay}"
+                         Style="{StaticResource RoundedTextBoxStyle}"
+                         Height="90"
+                         IsReadOnly="True"
+                         Background="#F5F5F5"
+                         Foreground="#0078D7"
+                         FontFamily="Consolas"
+                         VerticalContentAlignment="Top"
+                         TextWrapping="Wrap"
+                         VerticalScrollBarVisibility="Auto"
+                         HorizontalScrollBarVisibility="Disabled"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="6" Background="#FFF8F8F8" CornerRadius="2" Padding="12" Margin="0,0,0,15"
+                BorderBrush="#FFE8E8E8" BorderThickness="1">
+            <StackPanel>
+                <TextBlock Text="{Binding ModelName, FallbackValue='Custom Model'}" FontSize="15" FontWeight="SemiBold"
+                           Foreground="#FF222222" />
+                <TextBlock Text="{Binding Company, FallbackValue='custom'}" Foreground="#FF666666" Margin="0,2,0,0" />
+                <TextBlock Text="{Binding Price, StringFormat={}{0}/kToken, FallbackValue='0.001/kToken'}" Foreground="#FF666666" Margin="0,2,0,0" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,15">
+            <Button Height="35" Width="100" Style="{StaticResource MinimalButtonStyle}"
+                    Margin="0,0,10,0" Content="{ll:Str 测试连接}" Click="TestButton_Click" />
+            <Button Height="35" Width="100" Style="{StaticResource MinimalButtonStyle}"
+                    Content="{ll:Str 添加模型}" Click="AddModelButton_Click" />
+        </StackPanel>
+
+        <TextBlock Text="{Binding StatusMessage}" Grid.Row="8" Foreground="#FF666666" FontSize="12"
+                   HorizontalAlignment="Center" />
+    </Grid>
+</Window>

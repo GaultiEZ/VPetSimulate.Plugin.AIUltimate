@@ -1,0 +1,91 @@
+<Window x:Class="VPetSimulator.Plugin.AIUltimate.Views.StellarGaze"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ll="clr-namespace:LinePutScript.Localization.WPF;assembly=LinePutScript.Localization.WPF"
+        Title="{ll:Str StellarGaze}" Height="720" Width="1080"
+        WindowStyle="None" AllowsTransparency="True" Background="#0B0E14"
+        WindowStartupLocation="CenterScreen" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+        <Storyboard x:Key="OpenMenuAnim">
+            <DoubleAnimation Storyboard.TargetName="SideBarTransform" Storyboard.TargetProperty="X" To="0" Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+        <Storyboard x:Key="CloseMenuAnim">
+            <DoubleAnimation Storyboard.TargetName="SideBarTransform" Storyboard.TargetProperty="X" To="-260" Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseIn"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+
+        <Style x:Key="MenuButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#DDDDDD"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0,5,0,5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#334455"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+
+        <Canvas x:Name="StarCanvas" ClipToBounds="True" IsHitTestVisible="False" />
+
+        <ContentControl x:Name="MainViewContainer" Margin="20" RenderTransformOrigin="0.5,0.5">
+            <ContentControl.RenderTransform>
+                <ScaleTransform />
+            </ContentControl.RenderTransform>
+        </ContentControl>
+
+        <Border x:Name="SideBar" Width="260" HorizontalAlignment="Left" Background="#1A1F2B" BorderBrush="#334455" BorderThickness="0,0,1,0">
+            <Border.RenderTransform>
+                <TranslateTransform x:Name="SideBarTransform" X="-260" />
+            </Border.RenderTransform>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Margin="20,20,20,10">
+                    <Button Name="CloseMenuBtn" Content="≡" FontSize="24" Foreground="White" Background="Transparent" BorderThickness="0" Click="ToggleMenu_Click" HorizontalAlignment="Left"/>
+                    <Ellipse Width="50" Height="50" Fill="#334455" HorizontalAlignment="Right" Stroke="#E0E0E0" StrokeThickness="2"/>
+                </Grid>
+
+                <StackPanel Grid.Row="1" Margin="20,20,20,0">
+                    <Button Content="{ll:Str 🌌 记忆星体}" Style="{StaticResource MenuButtonStyle}" Tag="Memory" Click="NavButton_Click"/>
+                    <Button Content="{ll:Str 💬 互动记录}" Style="{StaticResource MenuButtonStyle}" Tag="Chat" Click="NavButton_Click"/>
+                    <Button Content="{ll:Str 🕸️ 人格视图}" Style="{StaticResource MenuButtonStyle}" Tag="Persona" Click="NavButton_Click"/>
+
+                    <CheckBox x:Name="DevModeCheckBox" Content="{ll:Str 开发者模式}" Foreground="Gray" FontWeight="SemiBold"
+                              Margin="15,30,0,0" Checked="DevMode_Changed" Unchecked="DevMode_Changed"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Button x:Name="OpenMenuBtn" Content="≡" FontSize="24" Foreground="White" Background="Transparent" BorderThickness="0" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20" Click="ToggleMenu_Click"/>
+        <Button x:Name="CloseWindowBtn" Content="✕" FontSize="20" Foreground="#E74C3C" Background="Transparent" BorderThickness="0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="20" Click="CloseWindowBtn_Click"/>
+    </Grid>
+</Window>

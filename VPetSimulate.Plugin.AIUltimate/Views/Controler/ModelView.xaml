@@ -1,0 +1,15 @@
+<UserControl x:Class="VPetSimulator.Plugin.AIUltimate.Views.Controler.ModelView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ll="clr-namespace:LinePutScript.Localization.WPF;assembly=LinePutScript.Localization.WPF" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:local="clr-namespace:VPetSimulator.Plugin.AIUltimate.Views.Controler" Height="159" Width="424">
+    <UserControl.Resources>
+        <local:CompanyLogoConverter x:Key="CompanyLogoConverter" />
+    </UserControl.Resources>
+    <Grid x:Name="RootGrid"  Background="#FFFFFFFF">
+        <Image Name="ModelLOGO" Source="{Binding ModelCompany, Converter={StaticResource CompanyLogoConverter}}"
+               HorizontalAlignment="Left" Height="120" Margin="15,9,0,0" VerticalAlignment="Top" Width="120" Stretch="Uniform" />
+        <TextBlock Name="ModelNameText" HorizontalAlignment="Left" Height="48" Margin="159,9,0,0" TextWrapping="Wrap" Text="{Binding ModelRemark}"  VerticalAlignment="Top" Width="201" FontWeight="Bold" FontSize="36" IsEnabled="False" FontFamily="851tegakizatsu"/>
+        <TextBlock Name="ModelCompanyText" HorizontalAlignment="Left" Height="24" Margin="159,47,0,0" TextWrapping="Wrap" Text="{Binding ModelCompany}" VerticalAlignment="Top" Width="149" Foreground="#FF737373" IsEnabled="False" FontFamily="851tegakizatsu" />
+        <TextBlock Name="ModelPriceText" HorizontalAlignment="Left" Height="24" Margin="159,93,0,0" TextWrapping="Wrap" Text="0.001/kToken" VerticalAlignment="Top" Width="148.5" IsEnabled="False" FontFamily="851tegakizatsu" />
+        <TextBlock Name="ModelTagText" HorizontalAlignment="Left" Height="24" Margin="159,69,0,0" TextWrapping="Wrap" Text="{Binding ModelName}" VerticalAlignment="Top" Width="150" Foreground="#FF737373" IsEnabled="False" FontFamily="851tegakizatsu" />
+        <Button Name="ModelEditButton" HorizontalAlignment="Left" Height="30" Margin="159,122,0,0" Content="{ll:Str Edit}" VerticalAlignment="Top" Width="101" FontSize="9" BorderBrush="#FF000000" Background="#00FFFFFF" Click="ModelEditButton_Click" TextBlock.FontFamily="851tegakizatsu" FontFamily="Cascadia Mono SemiBold" />
+    </Grid>
+</UserControl>

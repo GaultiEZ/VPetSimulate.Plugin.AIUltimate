@@ -1,0 +1,1204 @@
+<Window x:Class="VPetSimulator.Plugin.AIUltimate.Views.Setter"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        FontFamily="VPetSimulator.Plugin.AIMax;component/MyFont/writeFont.ttf#851tegakizatsu"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:VPetSimulator.Plugin.AIUltimate.Views"
+
+        xmlns:controler="clr-namespace:VPetSimulator.Plugin.AIUltimate.Views.Controler"
+        xmlns:ll="clr-namespace:LinePutScript.Localization.WPF;assembly=LinePutScript.Localization.WPF"
+        xmlns:pu="clr-namespace:Panuon.WPF.UI;assembly=Panuon.WPF.UI" xmlns:local1="clr-namespace:VPetSimulator.Plugin.AIUltimate.Views.Controler;assembly=VPetSimulator.Plugin.AIUltimate"
+        Height="655" Width="720"
+        ResizeMode="NoResize"
+        SizeToContent="Manual"
+        WindowStartupLocation="CenterScreen"
+        Title="{ll:Str AIUltimate 设置}"
+        Background="#FAFAFA"
+
+        >
+
+    <FrameworkElement.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+
+            </ResourceDictionary.MergedDictionaries>
+            <FontFamily x:Key="CustomFont">VPetSimulator.Plugin.AIMax;component/MyFont/writeFont.ttf#851tegakizatsu</FontFamily>
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+            <local:InverseBooleanToVisibilityConverter x:Key="InverseBoolToVis"/>
+
+            <SolidColorBrush x:Key="EuroPrimaryBrush" Color="#2C3E50" />
+            <SolidColorBrush x:Key="EuroAccentBrush" Color="#C0A062" />
+            <SolidColorBrush x:Key="EuroBackgroundBrush" Color="#FAFAFA" />
+            <SolidColorBrush x:Key="EuroControlBgBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="EuroBorderBrush" Color="#E0E0E0" />
+            <SolidColorBrush x:Key="EuroHoverBrush" Color="#F0F0F0" />
+            <SolidColorBrush x:Key="EuroDisabledBrush" Color="#D3D3D3" />
+
+            <Style x:Key="SectionTitle" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Margin" Value="0,12,0,8" />
+                <Setter Property="Foreground" Value="{StaticResource EuroPrimaryBrush}" />
+                <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei" />
+            </Style>
+            <Style x:Key="FormComboBoxStyle" TargetType="{x:Type ComboBox}">
+                <Setter Property="Background" Value="{StaticResource EuroControlBgBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource EuroBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="8,0" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="Foreground" Value="{StaticResource EuroPrimaryBrush}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ComboBox}">
+                            <Grid>
+                                <ToggleButton x:Name="ToggleButton"
+                                              Focusable="False"
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                              ClickMode="Press">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                            <Border Name="border"
+                                                    Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="4"
+                                                    SnapsToDevicePixels="True">
+
+                                                <Path x:Name="Arrow" Fill="#888888" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" Data="M 0 0 L 4 4 L 8 0 Z"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="border" Property="BorderBrush" Value="#B0B0B0" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+
+                                <ContentPresenter x:Name="ContentSite"
+                                                  IsHitTestVisible="False"
+                                                  Content="{TemplateBinding SelectionBoxItem}"
+                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                  ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"
+                                                  Margin="8,0,25,0"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="Left" />
+
+                                <Popup x:Name="Popup"
+                                       Placement="Bottom"
+                                       IsOpen="{TemplateBinding IsDropDownOpen}"
+                                       AllowsTransparency="True"
+                                       Focusable="False"
+                                       PopupAnimation="Slide">
+                                    <Border Name="DropDownBorder"
+                                            Background="{StaticResource EuroControlBgBrush}"
+                                            BorderBrush="{StaticResource EuroBorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="4"
+                                            Margin="0,4,0,0"
+                                            MinWidth="{TemplateBinding ActualWidth}"
+                                            MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                        <Border.Effect>
+                                            <DropShadowEffect Color="#000000" Opacity="0.1" BlurRadius="10" ShadowDepth="2"/>
+                                        </Border.Effect>
+                                        <ScrollViewer SnapsToDevicePixels="True">
+                                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+
+                                <Trigger Property="IsDropDownOpen" Value="True">
+                                    <Setter TargetName="ToggleButton" Property="BorderBrush" Value="{StaticResource EuroAccentBrush}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+
+                <Setter Property="ItemContainerStyle">
+                    <Setter.Value>
+                        <Style TargetType="{x:Type ComboBoxItem}">
+                            <Setter Property="Padding" Value="8,6" />
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                                        <Border x:Name="ItemBorder"
+                                                Background="Transparent"
+                                                Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource EuroHoverBrush}" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="ItemBorder" Property="Background" Value="#E8F0FE" />
+                                                <Setter Property="Foreground" Value="{StaticResource EuroAccentBrush}" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="FormTextBoxStyle" TargetType="{x:Type TextBox}">
+                <Setter Property="Background" Value="{StaticResource EuroControlBgBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource EuroBorderBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="8,0" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="Foreground" Value="{StaticResource EuroPrimaryBrush}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TextBox}">
+                            <Border Name="border"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4"
+                                    SnapsToDevicePixels="True">
+                                <ScrollViewer Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="UIElement.IsFocused" Value="True">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource EuroAccentBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="border" Property="BorderBrush" Value="#B0B0B0" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="border" Property="Background" Value="{StaticResource EuroBackgroundBrush}" />
+                                    <Setter Property="Foreground" Value="{StaticResource EuroDisabledBrush}" />
+                                    <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource EuroBorderBrush}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="FormLabelStyle" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Margin" Value="0,0,0,5" />
+                <Setter Property="Foreground" Value="#555555" />
+                <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei" />
+            </Style>
+
+            <Style x:Key="MinimalButtonStyle" TargetType="{x:Type Button}">
+                <Setter Property="Background" Value="{StaticResource EuroControlBgBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource EuroBorderBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Foreground" Value="{StaticResource EuroPrimaryBrush}"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="Padding" Value="12,6"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource EuroHoverBrush}"/>
+                                    <Setter Property="BorderBrush" Value="#B0B0B0"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource EuroBorderBrush}"/>
+                                    <Setter Property="BorderBrush" Value="{StaticResource EuroPrimaryBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Background" Value="{StaticResource EuroBackgroundBrush}"/>
+                                    <Setter Property="BorderBrush" Value="{StaticResource EuroDisabledBrush}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource EuroDisabledBrush}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="DangerButtonStyle" TargetType="{x:Type Button}" BasedOn="{StaticResource MinimalButtonStyle}">
+                <Setter Property="BorderBrush" Value="#FADBD8"/>
+                <Setter Property="Foreground" Value="#E74C3C"/>
+                <Setter Property="Background" Value="#FDF3F3"/>
+            </Style>
+
+            <Style x:Key="MinimalExpanderStyle" TargetType="{x:Type Expander}">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="{StaticResource EuroBorderBrush}"/>
+                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                <Setter Property="Margin" Value="0,4"/>
+                <Setter Property="Padding" Value="0,0,0,10"/>
+                <Setter Property="Foreground" Value="{StaticResource EuroPrimaryBrush}"/>
+            </Style>
+
+            <Style x:Key="DraggableScenarioButtonStyle" TargetType="{x:Type Button}">
+                <Setter Property="Background" Value="{StaticResource EuroControlBgBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource EuroBorderBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Foreground" Value="{StaticResource EuroPrimaryBrush}"/>
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="Padding" Value="10,6"/>
+                <Setter Property="Margin" Value="4"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#F4F8FF"/>
+                                    <Setter Property="BorderBrush" Value="#2C3E50"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#E8F0FE"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="ModelCardStyle" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="{StaticResource EuroControlBgBrush}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource EuroBorderBrush}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="6"/>
+                <Setter Property="Padding" Value="12"/>
+                <Setter Property="Margin" Value="0,6"/>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+            </Style>
+
+            <Style x:Key="DeleteZoneStyle" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="#FDF3F3"/>
+                <Setter Property="BorderBrush" Value="#F5B7B1"/>
+                <Setter Property="BorderThickness" Value="2"/>
+                <Setter Property="CornerRadius" Value="6"/>
+                <Setter Property="Padding" Value="16"/>
+                <Setter Property="Margin" Value="0,12"/>
+                <Setter Property="SnapsToDevicePixels" Value="True"/>
+            </Style>
+
+            <Style x:Key="AttachedTagStyle" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="#F0F5FF"/>
+                <Setter Property="BorderBrush" Value="#2C3E50"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="3"/>
+                <Setter Property="Padding" Value="6,3"/>
+                <Setter Property="Margin" Value="2"/>
+            </Style>
+
+            <Style x:Key="LeftTabItemStyle" TargetType="{x:Type TabItem}">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding" Value="16,12"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="#666666"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type TabItem}">
+                            <Border Name="border"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter ContentSource="Header"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource EuroControlBgBrush}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource EuroPrimaryBrush}"/>
+                                    <Setter Property="BorderBrush" Value="{StaticResource EuroPrimaryBrush}"/>
+                                    <Setter Property="BorderThickness" Value="4,0,0,0"/>
+                                </Trigger>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource EuroHoverBrush}"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </FrameworkElement.Resources>
+
+    <Grid Background="{StaticResource EuroBackgroundBrush}" >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <TabControl Name="TabControl" Grid.Row="1" Margin="0" Padding="0" Background="{StaticResource EuroBackgroundBrush}" BorderThickness="0" TabStripPlacement="Left">
+            <TabControl.Resources>
+                <Style TargetType="{x:Type TabPanel}">
+                    <Setter Property="Background" Value="#F5F5F5"/>
+                </Style>
+            </TabControl.Resources>
+
+            <TabItem Style="{StaticResource LeftTabItemStyle}" Header="{ll:Str 前置}" FontFamily="Segoe UI Semibold, Microsoft YaHei">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="2,0,2,0">
+                    <StackPanel Background="{StaticResource EuroControlBgBrush}" MinHeight="600">
+
+                        <Border Name="DIYGrid" Background="{StaticResource EuroControlBgBrush}" Margin="10,10,10,5" CornerRadius="6" Padding="10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 自定义前置语}" />
+                                    <CheckBox Name="DIYSystemMessageCB" Margin="10,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="14" IsChecked="{Binding IsEnableDIYSystemMessage}" Content="{ll:Str 启用自定义前置语}" Foreground="#555555" />
+                                </StackPanel>
+
+                                <TextBox Name="DIYSmTB" Height="120" TextWrapping="Wrap" Margin="0,10,0,0" AcceptsReturn="True"
+                                         Text="{Binding DIYSystemMessage, UpdateSourceTrigger=PropertyChanged}"
+                                         IsEnabled="{Binding IsChecked, ElementName=DIYSystemMessageCB}"
+                                         VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <FrameworkElement.Style>
+                                        <Style BasedOn="{StaticResource FormTextBoxStyle}" TargetType="{x:Type TextBox}">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="{x:Type TextBox}">
+                                                        <Border Name="border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" CornerRadius="4" SnapsToDevicePixels="True">
+                                                            <ScrollViewer Name="PART_ContentHost" Margin="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" />
+                                                        </Border>
+                                                        <ControlTemplate.Triggers>
+                                                            <Trigger Property="UIElement.IsFocused" Value="True">
+                                                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource EuroAccentBrush}" />
+                                                            </Trigger>
+                                                            <Trigger Property="IsEnabled" Value="False">
+                                                                <Setter TargetName="border" Property="Background" Value="#F5F5F5" />
+                                                                <Setter Property="Foreground" Value="#999999" />
+                                                                <Setter TargetName="border" Property="BorderBrush" Value="#EEEEEE" />
+                                                            </Trigger>
+                                                        </ControlTemplate.Triggers>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </FrameworkElement.Style>
+                                </TextBox>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Name="PreMesssageGrid" Background="{StaticResource EuroControlBgBrush}" Margin="10,5,10,10" CornerRadius="6" Padding="10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="{ll:Str AIUltimate 官方前置词}" Style="{StaticResource SectionTitle}" />
+
+                                <Expander IsExpanded="True" Style="{StaticResource MinimalExpanderStyle}">
+                                    <Expander.Header>
+                                        <TextBlock Text="{ll:Str 桌宠信息}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource EuroPrimaryBrush}"/>
+                                    </Expander.Header>
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="0" Grid.Column="0" Text="{ll:Str 桌宠名称}" />
+                                        <TextBox Text="{Binding PetName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}" Grid.Row="0" Grid.Column="1" Margin="0,0,0,5" />
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="0" Grid.Column="3" Text="{ll:Str 领养日}" />
+                                        <TextBox Text="{Binding AdoptDay, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}" Grid.Row="0" Grid.Column="4" Margin="0,0,0,5" />
+
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="1" Grid.Column="0" Text="{ll:Str 别称/小名}" />
+                                        <TextBox Text="{Binding PetNickName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}" Grid.Row="1" Grid.Column="1" Margin="0,0,0,5" />
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="1" Grid.Column="3" Text="{ll:Str 桌宠相貌}" />
+                                        <TextBox Text="{Binding PetLooks, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}" Grid.Row="1" Grid.Column="4" Margin="0,0,0,5" />
+
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="2" Grid.Column="0" Text="{ll:Str 语言风格}" />
+                                        <TextBox Text="{Binding PetSpeakStyle, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}" Grid.Row="2" Grid.Column="1" Margin="0,0,0,5" />
+                                        <TextBlock FontWeight="SemiBold" Grid.Row="2" Grid.Column="3" Grid.ColumnSpan="2" FontSize="11" HorizontalAlignment="Left" Margin="0,0,0,5" Text="{ll:Str 使用/分割}" Foreground="#777777"/>
+
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="3" Grid.Column="0" Text="{ll:Str 桌宠爱好}" />
+                                        <TextBox Text="{Binding PetHobby, UpdateSourceTrigger=PropertyChanged}" Height="60" TextWrapping="Wrap" Style="{StaticResource FormTextBoxStyle}" Grid.Row="3" Grid.Column="1" Margin="0,0,0,5" AcceptsReturn="True" VerticalContentAlignment="Top" />
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="3" Grid.Column="3" Text="{ll:Str 桌宠性格}" />
+                                        <TextBox Text="{Binding PetPersonality, UpdateSourceTrigger=PropertyChanged}" Height="60" TextWrapping="Wrap" Style="{StaticResource FormTextBoxStyle}" Grid.Row="3" Grid.Column="4" Margin="0,0,0,5" AcceptsReturn="True" VerticalContentAlignment="Top" />
+
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Text="{ll:Str 桌宠信息补充}" />
+                                        <TextBox Text="{Binding PetMoreSet, UpdateSourceTrigger=PropertyChanged}" Height="60" TextWrapping="Wrap" Style="{StaticResource FormTextBoxStyle}" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="5" Margin="0,0,0,10" AcceptsReturn="True" VerticalContentAlignment="Top" />
+                                    </Grid>
+                                </Expander>
+
+                                <Expander IsExpanded="True" Style="{StaticResource MinimalExpanderStyle}">
+                                    <Expander.Header>
+                                        <TextBlock Text="{ll:Str 主人信息}" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource EuroPrimaryBrush}"/>
+                                    </Expander.Header>
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="10" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="0" Grid.Column="0" Text="{ll:Str 主人名称}" />
+                                        <TextBox Text="{Binding MasterName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}" Grid.Row="0" Grid.Column="1" Margin="0,0,0,5" />
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="0" Grid.Column="3" Text="{ll:Str 主人生日}" />
+                                        <TextBox Text="{Binding MasterBirthday, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}" Grid.Row="0" Grid.Column="4" Margin="0,0,0,5" />
+
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="1" Grid.Column="0" Text="{ll:Str 别称/小名}" />
+                                        <TextBox Text="{Binding MasterNickName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource FormTextBoxStyle}" Grid.Row="1" Grid.Column="1" Margin="0,0,0,5" />
+                                        <TextBlock FontWeight="SemiBold" Grid.Row="1" Grid.Column="3" Grid.ColumnSpan="2" FontSize="11" HorizontalAlignment="Left" Margin="0,0,0,5" Text="{ll:Str 使用/分割}" Foreground="#777777"/>
+
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="2" Grid.Column="0" Text="{ll:Str 主人爱好}" />
+                                        <TextBox Text="{Binding MasterHobby, UpdateSourceTrigger=PropertyChanged}" Height="60" TextWrapping="Wrap" Style="{StaticResource FormTextBoxStyle}" Grid.Row="2" Grid.Column="1" Margin="0,0,0,5" AcceptsReturn="True" VerticalContentAlignment="Top" />
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="2" Grid.Column="3" Text="{ll:Str 主人性格}" />
+                                        <TextBox Text="{Binding MasterPersonality, UpdateSourceTrigger=PropertyChanged}" Height="60" TextWrapping="Wrap" Style="{StaticResource FormTextBoxStyle}" Grid.Row="2" Grid.Column="4" Margin="0,0,0,5" AcceptsReturn="True" VerticalContentAlignment="Top" />
+
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Text="{ll:Str 主人信息补充}" />
+                                        <TextBox Text="{Binding MasterMoreSet, UpdateSourceTrigger=PropertyChanged}" Height="60" TextWrapping="Wrap" Style="{StaticResource FormTextBoxStyle}" Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="5" Margin="0,0,0,5" AcceptsReturn="True" VerticalContentAlignment="Top" />
+                                    </Grid>
+                                </Expander>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Style="{StaticResource LeftTabItemStyle}" Header="{ll:Str 模型}" FontFamily="Segoe UI Semibold, Microsoft YaHei">
+                <Grid Background="{StaticResource EuroControlBgBrush}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0" Margin="10">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                            <Button Name="HistoryButton" Height="35" Width="110" Style="{StaticResource MinimalButtonStyle}" Click="HistoryButton_Click" Content="{ll:Str History}" Foreground="White" FontFamily="MV Boli" FontSize="18" >
+                                <Button.Background>
+                                    <ImageBrush ImageSource="/VPetSimulator.Plugin.AIUltimate;component/Views/thestar.jpg" />
+                                </Button.Background>
+                            </Button>
+                            <Button Name="ModelAddButton" Height="35" Width="110" Margin="10,0,0,0" Style="{StaticResource MinimalButtonStyle}" Click="ModelAddButton_Click" Content="{ll:Str AddModel}" />
+                        </StackPanel>
+                        <Button Name="DelModelButton" Height="35" Width="110" HorizontalAlignment="Right" VerticalAlignment="Center" Style="{StaticResource DangerButtonStyle}" Click="DelModelButton_Click" Content="{ll:Str Delete}" />
+                    </Grid>
+
+                    <ListBox Name="ModelCreatedList" Grid.Row="1" Margin="10"
+         Background="{StaticResource EuroControlBgBrush}"
+         BorderBrush="{StaticResource EuroBorderBrush}"
+         ItemsSource="{Binding ModelsAdded}"
+         SelectedItem="{Binding CurrentModel}"
+         HorizontalContentAlignment="Stretch"
+         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+         VirtualizingStackPanel.IsVirtualizing="True"
+         VirtualizingStackPanel.VirtualizationMode="Recycling">
+
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+
+                                <controler:ModelView
+                Model="{Binding}"
+                UserSettings="{Binding DataContext.CurrentSettings, RelativeSource={RelativeSource AncestorType=Window}}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="10" VerticalAlignment="Center">
+                        <CheckBox Name="EnableViolateCB" FontWeight="SemiBold" FontSize="14" IsChecked="{Binding EnableViolateContent}" VerticalAlignment="Center" Content="{ll:Str 加强违规内容防止}" Foreground="#555555" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Style="{StaticResource LeftTabItemStyle}" Header="{ll:Str STT}" FontFamily="Segoe UI Semibold, Microsoft YaHei">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Background="{StaticResource EuroControlBgBrush}" MinHeight="600">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="10">
+                            <Border Style="{StaticResource ModelCardStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str STT 供应商配置 (◕‿◕)}" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="0,0,0,10" Text="{ll:Str 选择你要使用的语音识别厂商，填入对应的密钥（不需要的框留空即可）}" />
+
+                                    <Grid Margin="0,0,0,12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 厂商选项}" VerticalAlignment="Center" />
+                                        <ComboBox Grid.Column="1" Style="{StaticResource FormComboBoxStyle}" VerticalAlignment="Center"
+                      ItemsSource="{Binding STTProviderTypes}" SelectedItem="{Binding STTProviderType}" />
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="8,0,0,0">
+                                            <Button Content="+" Width="32" Height="32" Style="{StaticResource MinimalButtonStyle}" Click="AddSTTProvider_Click" ToolTip="{ll:Str 添加一组新配置}"/>
+                                            <Button Content="✕" Width="32" Height="32" Margin="4,0,0,0" Style="{StaticResource DangerButtonStyle}" Click="RemoveSTTProvider_Click" ToolTip="{ll:Str 删除当前配置}"/>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <TextBlock FontSize="11" Foreground="#E67E22" Margin="0,0,0,12" TextWrapping="Wrap"
+                   Text="{ll:Str 提示：选择“本地/自定义代理接口”前，请确保你已在本机启动了兼容 OpenAI 格式的 Whisper 服务（如 faster-whisper 或 whisper.cpp）。}"/>
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str ApiKey / AK}" VerticalAlignment="Center" />
+                                        <TextBox Grid.Column="1" Text="{Binding STTApiKey, UpdateSourceTrigger=PropertyChanged}" Height="32" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str OpenAI Key / 百度 AK / 腾讯 SecretId / 讯飞 APIKey}" />
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str Secret / SK}" VerticalAlignment="Center" />
+                                        <TextBox Grid.Column="1" Text="{Binding STTSecret, UpdateSourceTrigger=PropertyChanged}" Height="32" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str 百度 SK / 腾讯 SecretKey / 讯飞 APISecret}" />
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str AppID / 账号}" VerticalAlignment="Center" />
+                                        <TextBox Grid.Column="1" Text="{Binding STTAppId, UpdateSourceTrigger=PropertyChanged}" Height="32" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str 腾讯 SecretId / 讯飞 APPID。百度和 OpenAI 不需要填此项。}" />
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="100" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str Endpoint 接口地址}" VerticalAlignment="Center" />
+                                        <TextBox Grid.Column="1" Text="{Binding STTEndpoint, UpdateSourceTrigger=PropertyChanged}" Height="32" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str 已自动填入官方地址。除非官方接口变更或您使用代理，否则无需修改。}" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Separator Margin="0,10,0,10" Background="{StaticResource EuroBorderBrush}" />
+
+                            <TextBlock Style="{StaticResource FormLabelStyle}" Text="{ll:Str 静音检测设置}" Margin="0,0,0,8" />
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="80" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="45" />
+                                    <ColumnDefinition Width="60" />
+
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 噪音阈值}" VerticalAlignment="Center" ToolTip="{ll:Str 环境越嘈杂，这个值要调得越高，否则麦克风会一直认为你在说话。}" />
+
+                                <Slider Grid.Column="1" Value="{Binding STTSilenceThreshold}" Minimum="50" Maximum="2000" TickFrequency="50" VerticalAlignment="Center" Margin="0,0,5,0" />
+
+                                <TextBlock Grid.Column="2" Text="{Binding STTSilenceThreshold}" VerticalAlignment="Center" HorizontalAlignment="Right" Style="{StaticResource FormLabelStyle}" Foreground="#E67E22" />
+
+                                <TextBlock Grid.Column="3" VerticalAlignment="Center" HorizontalAlignment="Right" FontWeight="Bold" Foreground="#3498DB">
+                <Run Text="🎤 " />
+                <Run Text="{Binding CurrentVolume}" />
+                                </TextBlock>
+                            </Grid>
+
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="100" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="50" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 静音等待时长}" VerticalAlignment="Center" ToolTip="{ll:Str 停顿多久算一句话说完。}" />
+                                <Slider Grid.Column="1" Value="{Binding STTSilenceTimeout}" Minimum="0.5" Maximum="5.0" TickFrequency="0.1" VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="2" Text="{Binding STTSilenceTimeout, StringFormat={}{0:F1}s}" VerticalAlignment="Center" HorizontalAlignment="Right" Style="{StaticResource FormLabelStyle}" Foreground="#E67E22" />
+                            </Grid>
+                            <Border Style="{StaticResource ModelCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str STT 状态 ٩(◕‿◕｡)۶}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <TextBlock Width="100" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 引擎状态}" />
+                                        <TextBlock Text="{Binding STTStatus}" Style="{StaticResource FormLabelStyle}" Foreground="#666666" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Width="100" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 上次识别}" />
+                                        <TextBlock Text="{Binding STTLastResult}" Style="{StaticResource FormLabelStyle}" Foreground="#666666" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="10">
+                            <Border Style="{StaticResource ModelCardStyle}" Margin="0,0,0,10">
+                                <StackPanel Height="413" Width="279">
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str CallPet Func (｡･ω･｡)}" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="0,0,0,10" Text="{ll:Str 开启后，系统将实时检测麦克(开关和名字重启生效)}" Width="280" Height="20" />
+
+                                    <CheckBox IsChecked="{Binding IsCallPetEnable}" Margin="0,0,0,12" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 启用 CallPet 功能}" Foreground="#555555" />
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Width="100" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 桌宠名字}" />
+                                        <TextBox Text="{Binding CallPetNames, UpdateSourceTrigger=PropertyChanged}" Width="184" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str 可用 / 分割多个名字，如：小桌宠/桌宠/宝宝}" />
+                                    </StackPanel>
+
+                                    <TextBlock FontSize="11" Foreground="#999999" Margin="0,0,0,12" Text="{ll:Str 提示：可用 / 分割多个唤醒词，系统将匹配任意一个}" />
+
+                                    <Separator Margin="0,0,0,12" Background="{StaticResource EuroBorderBrush}" />
+
+                                    <TextBlock Style="{StaticResource FormLabelStyle}" Text="{ll:Str 回应模式}" Margin="0,0,0,8"/>
+
+                                    <RadioButton IsChecked="{Binding IsCallPetModePresetWithHistory}" Margin="0,6" FontWeight="SemiBold" FontSize="13" Content="{ll:Str 预设回应（添加到聊天记录中）}" Foreground="#555555" />
+                                    <TextBlock FontSize="11" Foreground="#999999" Margin="20,0,0,8" Text="{ll:Str 桌宠会按预设回应，并将此次互动加入聊天记录}" />
+
+                                    <RadioButton IsChecked="{Binding IsCallPetModePresetNoHistory}" Margin="0,6" FontWeight="SemiBold" FontSize="13" Content="{ll:Str 预设回应（不添加到聊天记录中）}" Foreground="#555555" />
+                                    <TextBlock FontSize="11" Foreground="#999999" Margin="20,0,0,8" Text="{ll:Str 桌宠会按预设回应，但不会记录到聊天历史中}" />
+
+                                    <RadioButton IsChecked="{Binding IsCallPetModeStartChat}" Margin="0,6" FontWeight="SemiBold" FontSize="13" Content="{ll:Str 启动交流}" Foreground="#555555" />
+                                    <TextBlock FontSize="11" Foreground="#999999" Margin="20,0,0,0" Text="{ll:Str 听到名字后启动一次完整的 AI 交流流程 自动打开文本框}" Height="29" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource ModelCardStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str STT 高级设置 (｡･ω･｡)}" />
+
+                                    <CheckBox IsChecked="{Binding IsAutoSend}" Margin="0,0,0,8" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 识别完成后自动发送}" Foreground="#555555" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="20,0,0,8" TextWrapping="Wrap"
+                                               Text="{ll:Str 开启后，语音识别填入输入框的 1.5 秒后，如果没有手动修改，将自动发送给桌宠。}" />
+
+                                    <Separator Margin="0,8,0,12" Background="{StaticResource EuroBorderBrush}" />
+
+                                    <TextBlock Style="{StaticResource FormLabelStyle}" Text="{ll:Str 连续交流快捷键}" Margin="0,8,0,4" />
+                                    <TextBox Name="HotkeyTB"
+                                             Text="{Binding STTHotkeyText, Mode=OneWay}"
+                                             IsReadOnly="True"
+                                             Cursor="Hand"
+                                             Height="32"
+                                             Style="{StaticResource FormTextBoxStyle}"
+                                             ToolTip="{ll:Str 请点击此处，然后按下你想要设定的组合键}"
+                                             PreviewKeyDown="HotkeyTB_PreviewKeyDown" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource ModelCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 预设回应设置 (｡･ω･｡)ﾉ♡}" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="0,0,0,10" Text="{ll:Str 设置听到名字后桌宠的预设回应内容，换行以分割}" />
+                                    <TextBox Text="{Binding CallPetPresetResponse, UpdateSourceTrigger=PropertyChanged}" Height="80" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Padding="8" Style="{StaticResource FormTextBoxStyle}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Style="{StaticResource LeftTabItemStyle}" Header="{ll:Str 互动}" FontFamily="Segoe UI Semibold, Microsoft YaHei">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Background="{StaticResource EuroControlBgBrush}" MinHeight="600">
+                        <StackPanel Margin="10">
+                            <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str Else Model Set}" />
+
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <CheckBox Name="InitiativeActiveCB" IsChecked="{Binding IsInitiativeActive}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 主动互动开关}" Foreground="#555555" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="20,5,0,8" TextWrapping="Wrap" Text="{ll:Str 让桌宠根据时间和你的活动主动与你互动 (｡･ω･｡)}" />
+
+                                    <Expander Style="{StaticResource MinimalExpanderStyle}" IsEnabled="{Binding IsChecked, ElementName=InitiativeActiveCB}" IsExpanded="False">
+                                        <Expander.Header>
+                                            <TextBlock Text="{ll:Str 详细设置}" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource EuroPrimaryBrush}" />
+                                        </Expander.Header>
+                                        <StackPanel Margin="0,10,0,0">
+                                            <Grid Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="100" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 主动互动间隔（毫秒）}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                                <TextBox Grid.Column="1" Text="{Binding ActiveFrequency, UpdateSourceTrigger=PropertyChanged}" Height="32" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str 单位：毫秒。例如 200000 表示 200 秒。}" />
+                                                <CheckBox Grid.Column="2" IsChecked="{Binding IsRndActiveInterval}" Margin="15,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" Content="{ll:Str 随机性}" Foreground="#555555" />
+                                            </Grid>
+                                            <TextBlock FontSize="11" Foreground="#999999" Margin="0,0,0,8" TextWrapping="Wrap"
+                                                       Text="{ll:Str 单位：毫秒，默认 200000（200 秒），建议范围 10000-86400000。}" />
+
+                                            <Grid Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="100" />
+                                                </Grid.ColumnDefinitions>
+
+                                            </Grid>
+
+                                        </StackPanel>
+                                    </Expander>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <CheckBox IsChecked="{Binding IsBiologicalActionEnabled}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 判断生理动作 [睡觉与起床]}" Foreground="#555555" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="20,5,0,8" TextWrapping="Wrap" Text="{ll:Str 开启后，AI 可根据对话内容和自身状态，自主判断是否调用“睡觉”或“起床”工具。如果你不想让她聊着聊着突然睡着，建议关闭此项。}" />
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock FontSize="13" Margin="0,10,0,10" Foreground="#999999" Text="{ll:Str Future Function-------------------------------------------------------------------------------}" />
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel Name="GirdFutureFunc">
+                                    <TextBlock Margin="0,0,0,5" FontSize="12" Foreground="#666666" Text="{ll:Str AndSoOn...}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Style="{StaticResource LeftTabItemStyle}" Header="{ll:Str 文件}" FontFamily="Segoe UI Semibold, Microsoft YaHei">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Background="{StaticResource EuroControlBgBrush}" MinHeight="600">
+                        <StackPanel Margin="10">
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 设置文件管理 (๑•̀ㅂ•́)و✧}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Width="150" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 导出设置}" />
+                                        <Button Width="180" Height="32" Style="{StaticResource MinimalButtonStyle}" Click="ExportsettingsButton_Click" Content="{ll:Str 导出设置文件}" ToolTip="{ll:Str 将当前设置导出为JSON文件 (≧▽≦)}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Width="150" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 导入设置}" />
+                                        <Button Width="180" Height="32" Style="{StaticResource MinimalButtonStyle}" Click="ImportsettingsButton_Click" Content="{ll:Str 导入设置文件}" ToolTip="{ll:Str 从JSON文件导入设置 (ง •_•)ง}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Width="150" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 重置设置}" />
+                                        <Button Width="180" Height="32" Style="{StaticResource DangerButtonStyle}" Click="ResetsettingsButton_Click" Content="{ll:Str 恢复默认设置}" ToolTip="{ll:Str 将所有设置恢复为默认值 Σ(°△°;;)︴}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Separator Margin="0,10,0,10" Background="{StaticResource EuroBorderBrush}" />
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 设置信息 ٩(◕‿◕｡)۶}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <TextBlock Width="120" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 设置文件路径}" />
+                                        <TextBlock Text="{Binding SettingsFilePath}" Style="{StaticResource FormLabelStyle}" Foreground="#666666" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <TextBlock Width="120" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 已添加模型}" />
+                                        <TextBlock Text="{Binding ModelCount}" Style="{StaticResource FormLabelStyle}" Foreground="#666666" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Width="120" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 最后保存}" />
+                                        <TextBlock Text="{Binding LastSaveTime}" Style="{StaticResource FormLabelStyle}" Foreground="#666666" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Separator Margin="0,10,0,10" Background="{StaticResource EuroBorderBrush}" />
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 备份管理 (｡･ω･｡)ﾉ♡}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Width="150" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 最大备份数量}" />
+                                        <TextBox Text="{Binding MaxBackupCount, UpdateSourceTrigger=PropertyChanged}" Width="60" Height="32" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str 设置自动保留的最大备份文件数量，超出将自动删除最旧的备份}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Width="150" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 创建备份}" />
+                                        <Button Width="180" Height="32" Style="{StaticResource MinimalButtonStyle}" Click="CreateBackupButton_Click" Content="{ll:Str 立即备份}" ToolTip="{ll:Str 立即创建一份设置备份 (๑•̀ㅂ•́)و✧}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Width="150" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 导出备份}" />
+                                        <Button Width="180" Height="32" Style="{StaticResource MinimalButtonStyle}" Click="ExportBackupButton_Click" Content="{ll:Str 选择备份并导出}" ToolTip="{ll:Str 选择一个备份文件导出到指定位置 (≧▽≦)}" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Width="150" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 备份文件夹}" />
+                                        <Button Width="180" Height="32" Style="{StaticResource MinimalButtonStyle}" Click="OpenBackupFolderButton_Click" Content="{ll:Str 打开备份文件夹}" ToolTip="{ll:Str 打开备份文件所在的文件夹 (○｀ 3′○)}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Separator Margin="0,10,0,10" Background="{StaticResource EuroBorderBrush}" />
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="危险操作 (⊙﹏⊙)" Foreground="#E74C3C" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Width="150" Style="{StaticResource FormLabelStyle}" Text="本地聊天记录" />
+                                        <Button Width="180" Height="32" Style="{StaticResource DangerButtonStyle}" Click="ClearLocalChat_Click" Content="清空所有本地聊天记录" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Width="150" Style="{StaticResource FormLabelStyle}" Text="QQ 聊天记录" />
+                                        <Button Width="180" Height="32" Style="{StaticResource DangerButtonStyle}" Click="ClearQQChat_Click" Content="清空所有 QQ 聊天记录" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Style="{StaticResource LeftTabItemStyle}" Header="{ll:Str TTS}" FontFamily="Segoe UI Semibold, Microsoft YaHei">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Background="{StaticResource EuroControlBgBrush}" MinHeight="600">
+                        <StackPanel Margin="10">
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <CheckBox IsChecked="{Binding IsTTSEnable}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 启用 TTS 语音播报}" Foreground="#555555" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="20,5,0,0" Text="{ll:Str 开启后，桌宠回复将通过语音播放}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 当前语音 (◕‿◕)}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Width="100" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 语音名称}" />
+                                        <TextBlock Text="{Binding CurrentVoiceName}" Style="{StaticResource FormLabelStyle}" Foreground="#2C3E50" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Width="100" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 性别}" />
+                                        <TextBlock Text="{Binding CurrentVoiceGender}" Style="{StaticResource FormLabelStyle}" Foreground="#666666" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Width="100" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 语言}" />
+                                        <TextBlock Text="{Binding CurrentVoiceLocale}" Style="{StaticResource FormLabelStyle}" Foreground="#666666" />
+                                    </StackPanel>
+                                    <Button Width="150" Height="32" Style="{StaticResource MinimalButtonStyle}" Margin="0,10,0,0" Click="TestVoiceButton_Click" Content="{ll:Str 试听当前语音}" ToolTip="{ll:Str 播放测试语音 (｡･ω･｡)ﾉ♡}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 选择语音 (๑•̀ㅂ•́)و✧}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <TextBlock Width="80" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 语言筛选}" />
+                                        <ComboBox Width="150" Height="32" BorderBrush="{StaticResource EuroBorderBrush}" ItemsSource="{Binding VoiceLocales}" SelectedItem="{Binding SelectedVoiceLocale}">
+
+                                        </ComboBox>
+                                    </StackPanel>
+                                    <ListBox x:Name="VoiceList" Height="200" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" ItemsSource="{Binding Voices}" SelectedItem="{Binding SelectedVoice}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock FontSize="14" Width="200" Text="{Binding DisplayName}" />
+                                                    <TextBlock FontSize="12" Foreground="#666666" Width="60" Text="{Binding Gender}" />
+                                                    <TextBlock FontSize="12" Foreground="#999999" Text="{Binding Locale}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ListBox>
+                                    <Button Width="150" Height="32" Style="{StaticResource MinimalButtonStyle}" Click="RefreshVoiceListButton_Click" Content="{ll:Str 刷新语音列表}" />
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 语音参数调整 (｡･ω･｡)}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Width="80" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 语速}" />
+                                        <Slider Value="{Binding VoiceRate}" Width="200" Minimum="-100" Maximum="100" TickFrequency="10" TickPlacement="BottomRight" />
+                                        <TextBlock Text="{Binding VoiceRate, StringFormat={}{0:F0}%}" Margin="10,0,0,0" Style="{StaticResource FormLabelStyle}" Width="50" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Width="80" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 音量}" />
+                                        <Slider Value="{Binding VoiceVolume}" Width="200" Minimum="-100" Maximum="100" TickFrequency="10" TickPlacement="BottomRight" />
+                                        <TextBlock Text="{Binding VoiceVolume, StringFormat={}{0:F0}%}" Margin="10,0,0,0" Style="{StaticResource FormLabelStyle}" Width="50" />
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Width="80" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 音调}" />
+                                        <Slider Value="{Binding VoicePitch}" Width="200" Minimum="-100" Maximum="100" TickFrequency="10" TickPlacement="BottomRight" />
+                                        <TextBlock Text="{Binding VoicePitch, StringFormat={}{0:F0}Hz}" Margin="10,0,0,0" Style="{StaticResource FormLabelStyle}" Width="50" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 播放模式 (◕‿◕)}" />
+
+                                    <CheckBox IsChecked="{Binding IsTTSAutoPlay}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 自动播放回复}" Foreground="#555555" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="20,0,0,10" Text="{ll:Str 桌宠回复时自动朗读}" />
+
+                                    <CheckBox IsChecked="{Binding IsTTSInterrupt}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 允许打断播放}" Foreground="#555555" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="20,0,0,10" Text="{ll:Str 新消息到来时打断当前播放}" />
+
+                                    <CheckBox IsChecked="{Binding IsWaitLoad}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 等待语音加载 (音画同步)}" Foreground="#555555" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="20,0,0,0" TextWrapping="Wrap" Text="{ll:Str 开启后，桌宠会等待语音生成并开始播放时，才显示文字气泡，实现真正的音画同步。}" />
+                                </StackPanel>
+                            </Border>
+                            <Separator Margin="0,10,0,10" Background="{StaticResource EuroBorderBrush}" />
+                            <Border Background="{StaticResource EuroControlBgBrush}" CornerRadius="6" Padding="10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str TTS 状态 ٩(◕‿◕｡)۶}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <TextBlock Width="100" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 引擎状态}" />
+                                        <TextBlock Text="{Binding TTSEngineStatus}" Style="{StaticResource FormLabelStyle}" Foreground="#666666" />
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Width="100" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 上次播放}" />
+                                        <TextBlock Text="{Binding TTSLastPlay}" Style="{StaticResource FormLabelStyle}" Foreground="#666666" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Style="{StaticResource LeftTabItemStyle}" Header="{ll:Str 观看}" FontFamily="Segoe UI Semibold, Microsoft YaHei">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Background="{StaticResource EuroControlBgBrush}" MinHeight="600">
+                        <StackPanel Margin="10">
+                            <Border Style="{StaticResource ModelCardStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 观看模式 (｡･ω･｡)}" />
+                                        <CheckBox Name="WatchModeCB" IsChecked="{Binding IsWatchModeEnable}" Margin="10,0,0,0" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 启用观看模式}" Foreground="#555555" />
+                                    </StackPanel>
+                                    <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" FontSize="12" Foreground="#666666" Text="{ll:Str 启用后，桌宠会定期获取桌面截图和运行中的程序信息，结合这些内容主动与你交流 (◕‿◕)}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource ModelCardStyle}" Margin="0,0,0,10" IsEnabled="{Binding IsChecked, ElementName=WatchModeCB}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 观看代理}" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="0,0,0,10" TextWrapping="Wrap" Text="{ll:Str 如果选中的模型没有开启 “可以看图” 就中转代理模型 生成图片描述 Σ(°△°;;)︴}" />
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 观看代理模型}" VerticalAlignment="Center" />
+                                        <ComboBox Grid.Column="1" Height="32" BorderBrush="{StaticResource EuroBorderBrush}" VerticalAlignment="Center"
+                                                  ItemsSource="{Binding ModelsAdded}" SelectedItem="{Binding WatchModel}">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                                        <TextBlock Text="{Binding Company, StringFormat=' ({0})'}" Foreground="#999999" FontSize="11" VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource ModelCardStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 程序活动映射 (｡･ω･｡)ﾉ♡}" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="0,0,0,10" TextWrapping="Wrap" Text="{ll:Str 选择一个正在运行的程序，告诉桌宠你正在用它做什么。比如：Visual Studio → 写代码，CounterStrike2 → 打游戏 (๑•̀ㅂ•́)و✧}" />
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 后台程序}" VerticalAlignment="Center" />
+                                        <ComboBox Grid.Column="1" Height="32" BorderBrush="{StaticResource EuroBorderBrush}" VerticalAlignment="Center" ItemsSource="{Binding RunningProcesses}" SelectedItem="{Binding SelectedProcess}" />
+                                        <Button Grid.Column="2" Margin="8,0,0,0" Width="80" Height="32" Style="{StaticResource MinimalButtonStyle}" Content="{ll:Str 刷新}" Click="RefreshProcessButton_Click" ToolTip="{ll:Str 重新扫描后台运行的程序}" />
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 正在做什么}" VerticalAlignment="Center" />
+                                        <TextBox Grid.Column="1" Text="{Binding ActivityDescription, UpdateSourceTrigger=PropertyChanged}" Height="32" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str 例如：使用 Visual Studio 编写代码}" />
+                                        <Button Grid.Column="2" Margin="8,0,0,0" Width="80" Height="32" Style="{StaticResource MinimalButtonStyle}" Content="{ll:Str 添加}" Click="AddMappingButton_Click" />
+                                    </Grid>
+
+                                    <TextBlock Style="{StaticResource FormLabelStyle}" Text="{ll:Str 已保存的映射}" Margin="0,8,0,5" />
+                                    <ComboBox MinHeight="100" MaxDropDownHeight="300" BorderBrush="{StaticResource EuroBorderBrush}" VerticalContentAlignment="Top" Padding="4"
+                                              ItemsSource="{Binding ProcessMappings}" SelectedItem="{Binding SelectedMapping}">
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding DisplayText}" TextWrapping="Wrap" Margin="4,2" />
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                    </ComboBox>
+
+                                    <Button Margin="0,8,0,0" Width="130" Height="32" HorizontalAlignment="Left" Style="{StaticResource DangerButtonStyle}" Content="{ll:Str 删除选中映射}" Click="RemoveMappingButton_Click" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="#F9F9F9" CornerRadius="4" Padding="12" Margin="0,0,0,10" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="💡" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center" />
+                                    <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#666666" VerticalAlignment="Center" Text="{ll:Str 观看功能会定期截图并调用 API，请确保选择的模型支持图像输入，否则无法识别屏幕内容 (｡•́︿•̀｡)}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Style="{StaticResource LeftTabItemStyle}" Header="{ll:Str 人格}" FontFamily="Segoe UI Semibold, Microsoft YaHei">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Background="{StaticResource EuroControlBgBrush}" MinHeight="600">
+                        <StackPanel Margin="10">
+                            <Border Style="{StaticResource ModelCardStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 记忆管理 (｡･ω･｡)}" />
+                                    <CheckBox IsChecked="{Binding IsMemorySummarizeEnabled}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 定时总结与遗忘}" Foreground="#555555" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="20,4,0,8" TextWrapping="Wrap" Text="{ll:Str 定期评估久远的记忆 保留重要的 淡忘不重要的}" />
+                                    <StackPanel Orientation="Horizontal" Margin="20,0,0,0">
+                                        <TextBlock Style="{StaticResource FormLabelStyle}" Text="{ll:Str 总结间隔 (小时)}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                        <TextBox Text="{Binding MemorySummarizeInterval, UpdateSourceTrigger=PropertyChanged}" Width="80" Height="32" Style="{StaticResource FormTextBoxStyle}" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource ModelCardStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 专属羁绊 (｡♥‿♥｡)}" />
+                                    <CheckBox IsChecked="{Binding IsInsideJokeEnabled}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 你我的梗}" Foreground="#555555" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="20,4,0,8" TextWrapping="Wrap" Text="{ll:Str 评估并记住你们之间诞生的、只有彼此才懂的“梗”和默契}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource ModelCardStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 主动性与边界 (◕‿◕)}" />
+                                    <CheckBox IsChecked="{Binding IsValueEvaluationEnabled}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 价值评估与主动打扰}" Foreground="#555555" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="20,4,0,8" TextWrapping="Wrap" Text="{ll:Str 根据当前情境和你的状态，评估是否值得主动和你交流。开启后也能让她乖乖在你忙碌时不打扰你}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource ModelCardStyle}" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 进阶独立状态}" />
+                                    <CheckBox IsChecked="{Binding IsAdvancedStateEnabled}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 启用进阶状态感知}" Foreground="#555555" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="20,4,0,8" TextWrapping="Wrap" Text="{ll:Str 让桌宠互动时除了关注默认状态，还关注新增的独立状态，两者都会影响她的表现}" />
+                                </StackPanel>
+                            </Border>
+
+                            <Button Content="{ll:Str 打开人格总管理面板}" Style="{StaticResource MinimalButtonStyle}" HorizontalAlignment="Left" Width="200" Height="36" Margin="0,10,0,0" Click="OpenPersonalityManager_Click" />
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Style="{StaticResource LeftTabItemStyle}" Header="{ll:Str 接入}" FontFamily="Segoe UI Semibold, Microsoft YaHei">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Grid Background="{StaticResource EuroControlBgBrush}" MinHeight="600">
+                        <StackPanel Margin="10">
+
+                            <Border Style="{StaticResource ModelCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 社交平台接入 (NapCat / OneBot 11)}" />
+                                    <CheckBox IsChecked="{Binding IsQQBridgeEnabled}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 启用 QQ 桥接}" Foreground="#555555" Margin="0,0,0,12" />
+
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str WebSocket 地址}" VerticalAlignment="Center" />
+                                        <TextBox Grid.Column="1" Text="{Binding BridgeWebSocketUrl, UpdateSourceTrigger=PropertyChanged}" Height="32" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str 默认 ws://127.0.0.1:3001}" />
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str Access Token}" VerticalAlignment="Center" />
+                                        <TextBox Grid.Column="1" Text="{Binding BridgeAccessToken, UpdateSourceTrigger=PropertyChanged}" Height="32" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str NapCat 配置的 Token，若未设置请留空}" />
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 机器人 QQ 号}" VerticalAlignment="Center" />
+                                        <TextBox Grid.Column="1" Text="{Binding BridgeBotQQ, UpdateSourceTrigger=PropertyChanged}" Height="32" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str 用于防止机器人自问自答}" />
+                                    </Grid>
+
+                                    <Grid Margin="0,0,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="120" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Style="{StaticResource FormLabelStyle}" Text="{ll:Str 主人 QQ 号}" VerticalAlignment="Center" />
+                                        <TextBox Grid.Column="1" Text="{Binding BridgeMasterQQ, UpdateSourceTrigger=PropertyChanged}" Height="32" Style="{StaticResource FormTextBoxStyle}" ToolTip="{ll:Str 私聊时，只有这个 QQ 号发消息才会触发 AI}" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource ModelCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 响应场景控制}" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="0,0,0,10" TextWrapping="Wrap" Text="{ll:Str 注意：QQ 聊天将脱离本地动画独立运行，采用纯文本回复。AI 会根据群聊场景自动记录群友印象。}" />
+
+                                    <CheckBox IsChecked="{Binding BridgeEnablePrivate}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 响应私聊 (仅限主人)}" Foreground="#555555" Margin="0,0,0,8" />
+                                    <CheckBox IsChecked="{Binding BridgeEnableGroup}" FontWeight="SemiBold" FontSize="14" Content="{ll:Str 响应群聊 (危险操作，小心社死！)}" Foreground="#E74C3C" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource ModelCardStyle}">
+                                <StackPanel>
+                                    <TextBlock Style="{StaticResource SectionTitle}" Text="{ll:Str 群友印象库 (｡･ω･｡)}" />
+                                    <TextBlock FontSize="12" Foreground="#999999" Margin="0,0,0,10" Text="{ll:Str AI 在群聊中会自动记录对群友的印象。如果你不满意，可以手动删除。}" />
+
+                                    <ItemsControl ItemsSource="{Binding QQImpressions}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="#F9F9F9" CornerRadius="4" Padding="10" Margin="0,0,0,8" BorderBrush="{StaticResource EuroBorderBrush}" BorderThickness="1">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+
+                                                        <StackPanel Grid.Column="0">
+                                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                                                <TextBlock Text="{Binding Nickname}" FontWeight="Bold" Foreground="#2C3E50" FontSize="13" />
+                                                                <TextBlock Text="{Binding QQ, StringFormat=' ({0})'}" Foreground="#999999" FontSize="12" VerticalAlignment="Center" />
+                                                            </StackPanel>
+                                                            <TextBlock Text="{Binding Impression}" TextWrapping="Wrap" Foreground="#555555" FontSize="12" FontStyle="Italic" />
+                                                        </StackPanel>
+
+                                                        <Button Grid.Column="1" Content="✕" Width="30" Height="30" Style="{StaticResource DangerButtonStyle}"
+                                                                VerticalAlignment="Center" Margin="10,0,0,0" Click="DeleteQQImpression_Click" Tag="{Binding}" ToolTip="{ll:Str 删除此印象}" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

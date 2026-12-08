@@ -1,0 +1,592 @@
+- {0} {1}#- {0} {1}:|
+- {0} 你努力回想了好久，隐约记得：{1}（这段记忆已经很久没被提起了）#- {0} You thought hard and vaguely remember: {1} (this memory has not been mentioned for a long time):|
+2.0 OwO#2.0 OwO:|
+2026年 10月#October 2026:|
+AI#AI:|
+AI 在群聊中会自动记录对群友的印象。如果你不满意，可以手动删除。#AI automatically records impressions of group members in group chats. If you are not satisfied, you can delete them manually.:|
+AIUltimate 官方前置词#AIUltimate Official Prompt:|
+AIUltimate 设置#AIUltimate Settings:|
+API Key#API Key:|
+API 密钥#API Key:|
+API 端点#API Endpoint:|
+API 端点地址#API Endpoint Address:|
+API密钥#API Key:|
+API设置#API Settings:|
+Access Token#Access Token:|
+AddModel#AddModel:|
+AndSoOn...#And so on...:|
+AppID / 账号#AppID / Account:|
+Aria (女)#Aria (Female):|
+CallPet Func (｡･ω･｡)#CallPet Func (｡･ω･｡):|
+ContentLen#ContentLen:|
+Delete#Delete:|
+Edit#Edit:|
+Else Model Set#Other Settings:|
+Endpoint#Endpoint:|
+Endpoint 接口地址#Endpoint URL:|
+Future Function-------------------------------------------------------------------------------#Future Function-------------------------------------------------------------------------------:|
+Guy (男)#Guy (Male):|
+History#History:|
+JSON 实时预览#JSON Live Preview:|
+JSON 文件 (*.json)#JSON Files (*.json):|
+Key (例如: thinking)#Key (e.g. thinking):|
+MaxToken#MaxToken:|
+MaxTokens#MaxTokens:|
+Model Name#Model Name:|
+ModelList 1.0 OwO#ModelList 1.0 OwO:|
+NapCat 配置的 Token，若未设置请留空#Token configured in NapCat. Leave empty if not set.:|
+Ollama 模型添加功能开发中~#Ollama model support is under development~:|
+OpenAI Key / 百度 AK / 腾讯 SecretId / 讯飞 APIKey#OpenAI Key / Baidu AK / Tencent SecretId / Xunfei APIKey:|
+OpenAI识别失败 ({0}): {1}#OpenAI recognition failed ({0}): {1}:|
+Params:#Params::|
+STT#STT:|
+STT 供应商配置 (◕‿◕)#STT Provider Configuration (◕‿◕):|
+STT 功能尚未完全配置哦~#STT is not fully configured yet~:|
+STT 状态 ٩(◕‿◕｡)۶#STT Status ٩(◕‿◕｡)۶:|
+STT 高级设置 (｡･ω･｡)#STT Advanced Settings (｡･ω･｡):|
+StellarGaze#StellarGaze:|
+TTS#TTS:|
+TTS 初始化#TTS Initialization:|
+TTS 安装失败#TTS Installation Failed:|
+TTS 状态 ٩(◕‿◕｡)۶#TTS status ٩(◕‿◕｡)۶:|
+TTS 环境缺失#TTS Environment Missing:|
+Temp#Temp:|
+Temperature#Temperature:|
+Test#Test:|
+Test Result#Test Result:|
+Value (例如: true)#Value (e.g. true):|
+WebSocket 地址#WebSocket Address:|
+[VISION_FATAL] 系统发现没有任何模型具备图像识别能力，无法查看屏幕。请直接回复主人表示你做不到。#[VISION_FATAL] No available model supports image recognition, so the screen cannot be viewed. Reply to the master directly that you cannot do it.:|
+edge-tts 库自动安装失败。\n\n请手动打开 cmd，运行：pip install edge-tts#Failed to install edge-tts automatically.\n\nPlease open cmd manually and run: pip install edge-tts:|
+{0}年 {1}月#{1}/{0}:|
+☁️ 有些模糊的记忆#☁️ Somewhat Blurry Memory:|
+✨ 清晰的回忆#✨ Clear Memory:|
+⭐ 永恒的记忆（固化）#⭐ Eternal Memory (Solidified):|
+【你翻阅了QQ聊天记录（总共 {0} 条，当前查看的是从末尾往前第 {1} 到 {2} 条）】#[You looked through the QQ chat history (total {0} messages; currently viewing messages {1} to {2} from the end)]:|
+【极其模糊的记忆】#[Extremely Vague Memory]:|
+【模糊的记忆】#[Vague Memory]:|
+【深刻的记忆】#[Deep Memory]:|
+【清晰的记忆】#[Clear Memory]:|
+【遗忘的边缘】#[On the Edge of Oblivion]:|
+上下文长度#Context Length:|
+上下文长度，建议值: 4000#Context length, recommended: 4000:|
+上次播放#Last played:|
+上次识别#Last Recognition:|
+不播放思考动画 在说话之前等待有文字返回再开始说话 个人比较推荐 所有模型都适用 但还是建议在速度较快的小模型上使用#Do not play the thinking animation; wait for text before speaking. Recommended for all models, but best for faster small models.:|
+与她的所有回忆#All Memories with Her:|
+专属羁绊 (｡♥‿♥｡)#Exclusive Bond (｡♥‿♥｡):|
+专属黑话与默契#Inside Jokes and Understanding:|
+中文#Chinese:|
+为模型添加备注信息#Add remarks for the model:|
+主人#Master:|
+主人 QQ 号#Master QQ Number:|
+主人信息#Master Info:|
+主人信息补充#MasterMoreInfo:|
+主人名称#MasterName:|
+主人性格#MasterPersonality:|
+主人爱好#MasterHobby:|
+主人生日#Master's Birthday:|
+主动互动一下吧#Start an interaction on your own.:|
+主动互动开关#ActiveSwitch:|
+主动互动间隔（毫秒）#Active Interaction Interval (ms):|
+主动性与边界 (◕‿◕)#Initiative and Boundaries (◕‿◕):|
+云希 (男)#Yunxi (Male):|
+云扬 (男)#Yunyang (Male):|
+互动#Interaction:|
+人格#Personality:|
+今天天气真好#The weather is really nice today.:|
+从JSON文件导入设置 (ง •_•)ง#Import settings from JSON file (ง •_•)ง:|
+从未播放#Never Played:|
+价值评估与主动打扰#Value Evaluation and Active Interruption:|
+体力#Stamina:|
+你#You:|
+你们之前没有任何聊天记录。#You have no chat history with them yet.:|
+你在脑海中搜寻了一番，但是似乎没有找到这段记忆。#You searched your mind but could not find that memory.:|
+你在记忆库里努力搜寻了“{0}”，但是好像没有相关的记忆。#You searched your memory for "{0}" but found nothing relevant.:|
+你对 {0} ({1}) 的印象是：{2}#Your impression of {0} ({1}) is: {2}:|
+你对他更新后的完整印象描述（请直接用一段话描述，不要包含格式）#Your updated full impression of them (describe in one paragraph, without formatting):|
+你往前翻了个底朝天，已经没有更早的聊天记录了。#You searched all the way back, but there are no earlier chat records.:|
+你想搜索的关键词（可选）。#Keyword to search (optional).:|
+你成功更新了对 {0} ({1}) 的印象。#You successfully updated your impression of {0} ({1}).:|
+你我的梗#Our Inside Jokes:|
+你搜寻关于“{0}”的记忆，找到了以下内容：#You searched your memories about "{0}" and found the following::|
+你的脑海现在一片空白，什么都没有记住。#Your mind is blank right now; you have not remembered anything.:|
+你的记忆中还没有关于这个群友 ({0}) 的印象，你们可能是第一次说话。#You have no impression of this group member ({0}) yet; you may be talking for the first time.:|
+你翻阅脑海，浮现出了以下记忆：#You searched your mind and the following memories surfaced::|
+你要回忆的记忆内容（请从你的记忆库中提取，或填入高度相似的内容）。#The memory content to recall (take it from your memory bank or enter something highly similar).:|
+使用/分割#Use "/" Cut:|
+使用该模型时桌宠不触发思考动画#The pet does not trigger thinking animation when using this model.:|
+例如 : thinking#e.g. thinking:|
+例如 : true#e.g. true:|
+例如：使用 Visual Studio 编写代码#e.g. writing code with Visual Studio:|
+修改你当前的内心情感状态。当主人的行为让你感到开心、难过、生气，或者让你觉得害羞时，调用此工具改变你的情绪。不需要参考时间 只需关注瞬时情感变化#Modify your current inner emotional state. Call this tool when the master's actions make you happy, sad, angry, or shy. Ignore time; focus only on immediate emotional changes.:|
+修改失败：未知属性。#Modification failed: unknown attribute.:|
+修改成功。你当前的{0}变为了 {1:F1}。#Modification successful. Your current {0} is now {1:F1}.:|
+停顿多久算一句话说完。#How long a pause counts as the end of a sentence.:|
+健康#Health:|
+允许打断播放#Allow interruption:|
+全部#All:|
+公司提供商#Company Provider:|
+兴趣#Interest:|
+再次确认：重置后，你当前的所有数据将被清空且无法恢复。真的不再考虑一下吗？(´・ω・`)#Confirm again: all your current data will be cleared and cannot be recovered. Are you sure you do not want to reconsider? (´・ω・`):|
+决定该模型在何种情况下被使用#Determines when this model is used:|
+刚刚#Just now:|
+创建于 {0:MM-dd HH:mm} · 提及 {1} 次#Created at {0:MM-dd HH:mm} · Mentioned {1} times:|
+创建备份#Create backup:|
+删除当前配置#Delete current configuration:|
+删除此印象#Delete this impression:|
+删除选中映射#Delete selected mapping:|
+别称/小名#NickName:|
+刷新#Refresh:|
+刷新语音列表#Refresh voice list:|
+前置#Prompt:|
+加强违规内容防止#Enhance Content Control:|
+单位：毫秒。例如 200000 表示 200 秒。#Unit: milliseconds. For example, 200000 means 200 seconds.:|
+单位：毫秒，默认 200000（200 秒），建议范围 10000-86400000。#Unit: milliseconds. Default 200000 (200 seconds); recommended range 10000-86400000.:|
+危险操作#Dangerous Operation:|
+厂商#Company:|
+厂商A#Company A:|
+厂商B#Company B:|
+厂商C#Company C:|
+厂商选项#Provider:|
+参数设置#Parameter Settings:|
+发生错误啦：\n{0}#An error occurred:\n{0}:|
+取消#Cancel:|
+变化量。正数表示增加，负数表示减少。建议范围 -50 到 +50 之间。#Amount of change. Positive increases, negative decreases. Recommended range: -50 to +50.:|
+口渴#Thirst:|
+可以看图#Can See Images:|
+可以看图：勾选后 AI 将可以使用屏幕截图工具（需模型支持多模态）。#Can see images: when checked, the AI can use the screenshot tool (the model must support multimodal input).:|
+可用 / 分割多个名字，如：小桌宠/桌宠/宝宝#Separate multiple names with "/", e.g. LittlePet/Pet/Baby:|
+后台程序#Background Programs:|
+否#No:|
+听到名字后启动一次完整的 AI 交流流程 自动打开文本框#Start a full AI conversation when the name is heard and open the text box automatically:|
+启动交流#Start Conversation:|
+启用 CallPet 功能#Enable CallPet:|
+启用 QQ 桥接#Enable QQ Bridge:|
+启用 TTS 语音播报#Enable TTS voice broadcast:|
+启用后，桌宠会定期获取桌面截图和运行中的程序信息，结合这些内容主动与你交流 (◕‿◕)#When enabled, the pet periodically captures the desktop and running programs, then starts conversations based on them (◕‿◕):|
+启用自定义前置语#Enable DIY SystemMessage:|
+启用观看模式#Enable Watch Mode:|
+启用进阶状态感知#Enable Advanced State Awareness:|
+响应场景控制#Response Scenario Control:|
+响应私聊 (仅限主人)#Respond to Private Chats (Master only):|
+响应群聊 (危险操作，小心社死！)#Respond to Group Chats (dangerous; be careful!):|
+噪音阈值#Noise Threshold:|
+回应模式#Response Mode:|
+回忆#Memory:|
+回忆失败：没有内容。#Recall failed: no content.:|
+回忆成功。你想起了：“{0}”，这段记忆在你的脑海中变得更加深刻了。#Recall successful. You remembered: "{0}", and this memory became clearer in your mind.:|
+备份创建成功！#Backup created successfully!:|
+备份失败：{0}#Backup failed: {0}:|
+备份导出成功！#Backup exported successfully!:|
+备份文件夹#Backup folder:|
+备份管理 (｡･ω･｡)ﾉ♡#Backup management (｡･ω･｡)ﾉ♡:|
+备注#Remark:|
+她的心智正在随着你们的互动而缓慢改变...#Her mind is slowly changing through your interactions...:|
+如果选中的模型没有开启 “可以看图” 就中转代理模型 生成图片描述 Σ(°△°;;)︴#If the selected model cannot see images, use the proxy model to generate an image description Σ(°△°;;)︴:|
+安全#Security:|
+定时总结与遗忘#Scheduled Summarization and Forgetting:|
+定期评估久远的记忆 保留重要的 淡忘不重要的#Periodically evaluate old memories; keep important ones and let unimportant ones fade.:|
+害羞#Shyness:|
+导入失败啦，可能是文件损坏了：\n{0}#Import failed; the file may be corrupted:\n{0}:|
+导入设置#Import Settings:|
+导入设置文件#Import Settings File:|
+导出备份#Export backup:|
+导出备份文件#Export Backup File:|
+导出失败：{0}#Export failed: {0}:|
+导出设置#Export Settings:|
+导出设置文件#Export Settings File:|
+将当前设置导出为JSON文件 (≧▽≦)#Export current settings as JSON file (≧▽≦):|
+将所有设置恢复为默认值 Σ(°△°;;)︴#Restore all settings to their default values Σ(°△°;;)︴:|
+崩溃：{0}#Crash: {0}:|
+工具执行崩溃：{0}#Tool execution crashed: {0}:|
+工具执行异常：{0}#Tool execution error: {0}:|
+已保存的映射#Saved Mappings:|
+已添加模型#Added Models:|
+已自动填入官方地址。除非官方接口变更或您使用代理，否则无需修改。#The official address has been filled in automatically. No change is needed unless the official API changes or you use a proxy.:|
+开启后，桌宠会等待语音生成并开始播放时，才显示文字气泡，实现真正的音画同步。#When enabled, the pet waits until the voice is ready and starts playing before showing the text bubble, achieving true audio-visual sync.:|
+开启后，桌宠回复将通过语音播放#Pet replies will be played via voice:|
+开启后，系统将实时检测麦克(开关和名字重启生效)#When enabled, the microphone is monitored in real time (restart required for switch and name changes).:|
+开启后，语音识别填入输入框的 1.5 秒后，如果没有手动修改，将自动发送给桌宠。#When enabled, speech recognition fills the input box and sends it automatically after 1.5 seconds unless you edit it.:|
+引擎状态#Engine status:|
+当你回想起一段过去的记忆，或者主人提到了你们以前经历过的事情时，调用此工具。这能加深这段记忆，让它在你脑海中更加清晰。#Call this tool when you recall a past memory or the master mentions something you experienced together. It deepens the memory and makes it clearer in your mind.:|
+当你在和群友聊天时，对他产生了新的印象，或者他的行为改变了你对他的看法，调用此工具更新你对他的印象记录。#When chatting with a group member, if you form a new impression or their behavior changes your view of them, call this tool to update your impression record.:|
+当你想查阅以前在QQ上的聊天记录时使用。默认返回最近的100条，如果你想继续往前看，请增加 offset 偏移量。#Use this when you want to check previous QQ chat records. It returns the latest 100 by default; increase offset to go further back.:|
+当你觉得当前的对话或发生的事情很重要，值得被记住时（比如主人给你买了礼物，或者你们立下了约定），调用此工具将新记忆刻入脑海。#When the current conversation or event is important and worth remembering (for example, the master gives you a gift or you make a promise), call this tool to store a new memory.:|
+当你需要了解某个群友，或者想知道你对他的印象时使用。可以查阅群友的档案。#Use this when you need to learn about a group member or want to know your impression of them. It reads their profile.:|
+当前语音 (◕‿◕)#Current voice (◕‿◕):|
+录音启动失败：{0}#Failed to start recording: {0}:|
+性别#Gender:|
+总结间隔 (小时)#Summary Interval (hours):|
+恐惧#Fear:|
+恢复默认设置#Restore Default Settings:|
+感性#Sentimentality:|
+愤怒#Anger:|
+成功#Success:|
+截图失败了，可能没有权限或找不到屏幕。#Screenshot failed; permission may be missing or the screen was not found.:|
+截图崩溃：{0}#Screenshot crashed: {0}:|
+截图已发送，请查看下方图片。#The screenshot has been sent; please view the image below.:|
+所有文件 (*.*)#All Files (*.*):|
+打开人格总管理面板#Open Personality Management:|
+打开备份文件夹#Open backup folder:|
+打开备份文件所在的文件夹 (○｀ 3′○)#Open the backup folder (○｀ 3′○):|
+打开文件夹失败：{0}#Failed to open folder: {0}:|
+接入#Integration:|
+提供商#Provider:|
+提示#Notice:|
+提示：可用 / 分割多个唤醒词，系统将匹配任意一个#Tip: separate multiple wake words with "/", and the system matches any of them.:|
+提示：选择“本地/自定义代理接口”前，请确保你已在本机启动了兼容 OpenAI 格式的 Whisper 服务（如 faster-whisper 或 whisper.cpp）。#Tip: before choosing "Local/Custom Proxy", make sure an OpenAI-compatible Whisper service (such as faster-whisper or whisper.cpp) is running locally.:|
+搜索模型...#Search models...:|
+播放模式 (◕‿◕)#Playback mode (◕‿◕):|
+播放测试语音 (｡･ω･｡)ﾉ♡#Play test voice (｡･ω･｡)ﾉ♡:|
+操作确认#Confirm Operation:|
+效价#Valence:|
+文件#File:|
+文件内容为空或格式不正确哦。#The file is empty or incorrectly formatted.:|
+新消息到来时打断当前播放#Interrupt on new message:|
+无法随机获取模型：当前没有任何已添加的模型。#Cannot get a random model: no models have been added.:|
+日文#Japanese:|
+是#Yes:|
+晓伊 (女)#Xiaoyi (Female):|
+晓晓 (女)#Xiaoxiao (Female):|
+最后一次警告：点击“是”后，数据将立刻被彻底销毁！请确认你的操作！(╬ Ò ‸ Ó)#Final warning: clicking "Yes" will permanently destroy the data immediately! Please confirm! (╬ Ò ‸ Ó):|
+最后保存#Last Saved:|
+最大Token#Max Tokens:|
+最大Token数，建议值: 4096#Max tokens, recommended: 4096:|
+最大备份数量#Max backups:|
+未初始化#Not Initialized:|
+未知#Unknown:|
+未知工具：{0}#Unknown tool: {0}:|
+未能检测到 Python 环境！\n\n因为微软升级了接口，我们需要借助 Python 进行语音合成。\n\n请前往 python.org 下载并安装，安装时务必勾选 'Add Python to PATH'。\n\n本次语音播放将被跳过。#Python environment not found!\n\nMicrosoft updated the API, so Python is required for speech synthesis.\n\nPlease download and install Python from python.org, and be sure to check "Add Python to PATH" during installation.\n\nThis voice playback will be skipped.:|
+未配置 STT 服务商#No STT provider configured:|
+机器人 QQ 号#Bot QQ Number:|
+根据当前情境和你的状态，评估是否值得主动和你交流。开启后也能让她乖乖在你忙碌时不打扰你#Evaluate whether it is worth starting a conversation based on the current situation and your state. When enabled, she will also avoid disturbing you while you are busy.:|
+桌宠会按预设回应，但不会记录到聊天历史中#The pet responds with the preset reply but does not record it in chat history.:|
+桌宠会按预设回应，并将此次互动加入聊天记录#The pet responds with the preset reply and adds this interaction to chat history.:|
+桌宠信息#Pet Info:|
+桌宠信息补充#PetMoreInfo:|
+桌宠名字#Pet Name:|
+桌宠名称#PetName:|
+桌宠回复时自动朗读#Auto-read pet replies:|
+桌宠性格#PetPersonality:|
+桌宠爱好#PetHobby:|
+桌宠相貌#PetLooks:|
+检测到缺少语音合成组件，正在后台自动下载安装，请稍候...\n(这可能需要 1-2 分钟)#Speech synthesis components are missing. Downloading and installing in the background, please wait...\n(This may take 1-2 minutes):|
+模型#Model:|
+模型列表#Model List:|
+模型型号#Model Type:|
+模型基本信息#Model Basic Info:|
+模型提供商，不可修改#Model provider (read-only):|
+模型添加成功！#Model added successfully!:|
+模型编辑#Edit Model:|
+模式开关#Mode Switch:|
+欲望#Desire:|
+正在做什么#Current Activity:|
+正在录音...#Recording...:|
+正在测试连接...#Testing connection...:|
+注意：QQ 聊天将脱离本地动画独立运行，采用纯文本回复。AI 会根据群聊场景自动记录群友印象。#Note: QQ chat runs independently from local animations and uses plain text replies. The AI automatically records group member impressions from group chats.:|
+活力#Energy:|
+测试#Test:|
+测试失败啦，不妨再检查一下哪里有问题吧(°□°;)?#Test failed. Why not check for issues again? (°□°;)?:|
+测试成功！哦流批流批(≧▽≦)#Test successful! Awesome! (≧▽≦):|
+测试连接#Test Connection:|
+添加#Add:|
+添加 Ollama 模型#Add Ollama Model:|
+添加一组新配置#Add a new configuration:|
+添加参数#Add Parameter:|
+添加模型#Add Model:|
+添加自定义参数#Add Custom Parameter:|
+添加自定义模型#Add Custom Model:|
+清除记忆#Clear Memory:|
+温度#Temperature:|
+温度 (0-2)，建议值: 0.7#Temperature (0-2), recommended: 0.7:|
+环境越嘈杂，这个值要调得越高，否则麦克风会一直认为你在说话。#The noisier the environment, the higher this value should be; otherwise the microphone will think you are always speaking.:|
+生成预览失败，请检查是否有重复的键名#Failed to generate preview. Check for duplicate keys.:|
+用于防止机器人自问自答#Used to prevent the bot from replying to itself:|
+百度 AccessToken 获取失败，请检查 AK/SK#Failed to obtain Baidu AccessToken. Check AK/SK.:|
+百度 SK / 腾讯 SecretKey / 讯飞 APISecret#Baidu SK / Tencent SecretKey / Xunfei APISecret:|
+百度识别失败: {0}#Baidu recognition failed: {0}:|
+百度语音识别缺少必要的 AK 或 SK，请在设置中填写完整。#Baidu speech recognition requires AK and SK. Please fill them in the settings.:|
+确定要彻底抹除 AI 对 {0} 的印象吗？#Are you sure you want to completely erase the AI's impression of {0}?:|
+确认添加#Confirm Add:|
+社交平台接入 (NapCat / OneBot 11)#Social Platform Integration (NapCat / OneBot 11):|
+私聊时，只有这个 QQ 号发消息才会触发 AI#In private chats, only messages from this QQ number trigger the AI:|
+程序活动映射 (｡･ω･｡)ﾉ♡#Program Activity Mapping (｡･ω･｡)ﾉ♡:|
+立即创建一份设置备份 (๑•̀ㅂ•́)و✧#Create a settings backup now (๑•̀ㅂ•́)و✧:|
+立即备份#Backup now:|
+等待语音加载 (音画同步)#Wait for Voice (Audio-Visual Sync):|
+系统错误#System Error:|
+缓存区#Cache:|
+缓存区大小，0表示不限制#Cache size; 0 means unlimited:|
+羁绊档案#Bond Profile:|
+群友印象库 (｡･ω･｡)#Group Member Impressions (｡･ω･｡):|
+群友的QQ号#Group member's QQ number:|
+群友的昵称#Group member's nickname:|
+翻阅你的脑海。当你想知道你到底记住了什么，或者想确认某件事时使用。#Search your mind. Use this when you want to know what you remember or confirm something.:|
+腾讯 SecretId / 讯飞 APPID。百度和 OpenAI 不需要填此项。#Tencent SecretId / Xunfei APPID. Baidu and OpenAI do not need this.:|
+腾讯云报错: {0}#Tencent Cloud error: {0}:|
+腾讯云缺少 SecretId (填在AppId) 或 SecretKey (填在Secret)。#Tencent Cloud requires SecretId (enter in AppId) or SecretKey (enter in Secret).:|
+自主决策#Autonomous Decision:|
+自主决策：定时器触发各类情景时使用。#Autonomous decision: used when timers trigger various scenarios.:|
+自动播放回复#Auto-play replies:|
+自定义前置语#DIY System Message:|
+自定义参数 (Key-Value)#Custom Parameters (Key-Value):|
+自定义模型配置#Custom Model Configuration:|
+英文#English:|
+获取当前主人电脑屏幕的截图。当你好奇主人在看什么，或者主人让你看屏幕时使用。#Capture the master's current computer screen. Use it when you are curious about what the master is viewing or when asked to look at the screen.:|
+表现欲#Expressiveness:|
+被动回答#Passive Reply:|
+被动回答：当主人主动搭话时使用。#Passive reply: used when the master starts the conversation.:|
+要修改的属性名。Valence(效价/开心), Arousal(唤醒/激动), Security(安全感), Energy(活力), Anger(愤怒), Fear(恐惧), Shyness(害羞), Desire(欲望)#Attribute to modify. Valence (pleasure/happiness), Arousal (activation/excitement), Security (sense of safety), Energy (vitality), Anger, Fear, Shyness, Desire:|
+要记住的内容（请使用第一人称，如“主人今天给了我一个草莓蛋糕”）。#Content to remember (use first person, e.g. "The master gave me a strawberry cake today").:|
+观察模型分析屏幕失败：{0}#Watch model failed to analyze the screen: {0}:|
+观察模型没有返回有效的内容。#The watch model returned no valid content.:|
+观看#Watch:|
+观看代理#Watch Proxy:|
+观看代理模型#Watch Proxy Model:|
+观看功能会定期截图并调用 API，请确保选择的模型支持图像输入，否则无法识别屏幕内容 (｡•́︿•̀｡)#Watch mode captures screenshots periodically and calls the API. Make sure the selected model supports image input; otherwise it cannot recognize screen content (｡•́︿•̀｡):|
+观看模式 (｡･ω･｡)#Watch Mode (｡･ω･｡):|
+警告：该操作将重置所有插件设置，包括模型配置、API Key 以及所有个性化选项。\n确定要继续吗？(；・∀・)#Warning: this will reset all plugin settings, including model configurations, API keys, and all personalization options.\nContinue? (；・∀・):|
+让桌宠互动时除了关注默认状态，还关注新增的独立状态，两者都会影响她的表现#When interacting, the pet considers both the default state and the new independent states; both affect her behavior.:|
+让桌宠根据时间和你的活动主动与你互动 (｡･ω･｡)#Let the pet actively interact with you based on time and your activity (｡･ω･｡):|
+讯飞语音缺少 APPID、APIKey 或 APISecret，请检查配置。#Xunfei speech requires APPID, APIKey, and APISecret. Please check the configuration.:|
+记忆失败：没有内容。#Memory failed: no content.:|
+记忆成功。你记住了：“{0}”。（固化记忆：{1}）#Memory saved. You remembered: "{0}". (Solidified memory: {1}):|
+记忆管理 (｡･ω･｡)#Memory Management (｡･ω･｡):|
+设置信息 ٩(◕‿◕｡)۶#Settings Information ٩(◕‿◕｡)۶:|
+设置听到名字后桌宠的预设回应内容，换行以分割#Set the pet's preset replies after hearing its name; separate entries with new lines.:|
+设置导入成功！(๑•̀ㅂ•́)و✧重启设置页就能看到了！#Settings imported successfully! (๑•̀ㅂ•́)و✧ Restart the settings page to see them!:|
+设置已成功重置为默认状态。一切重新开始啦 (๑•̀ㅂ•́)و✧#Settings have been reset to defaults. Everything starts anew! (๑•̀ㅂ•́)و✧:|
+设置文件管理 (๑•̀ㅂ•́)و✧#Settings File Management (๑•̀ㅂ•́)و✧:|
+设置文件路径#Settings File Path:|
+设置自动保留的最大备份文件数量，超出将自动删除最旧的备份#Set max auto-retained backups, oldest auto-deleted when exceeded:|
+评估并记住你们之间诞生的、只有彼此才懂的“梗”和默契#Evaluate and remember the inside jokes and mutual understanding that only you two share.:|
+识别失败：{0}#Recognition failed: {0}:|
+识别完成后自动发送#Auto-send after recognition:|
+试听当前语音#Test current voice:|
+详细设置#Set:|
+语言#Language:|
+语言筛选#Language filter:|
+语言风格#SpeakStyle:|
+语速#Speech rate:|
+语音参数调整 (｡･ω･｡)#Voice parameters (｡･ω･｡):|
+语音名称#Voice name:|
+语音识别提示#Speech Recognition:|
+语音输入#Voice Input:|
+语音输入 (STT)\n按住全局快捷键 Ctrl + Shift + V 可开启/退出『连续交流』#Voice Input (STT)\nHold the global hotkey Ctrl + Shift + V to enter or exit Continuous Conversation:|
+请先在下方的列表中选择一个音色哦！#Please select a voice from the list below first!:|
+请先在设置界面的 STT 页配置并选择一个服务商！#Please configure and select a provider on the STT page first!:|
+请先选择要删除的模型哦！（；´д｀）ゞ#Please select the model to delete first! （；´д｀）ゞ:|
+请点击此处，然后按下你想要设定的组合键#Click here, then press the key combination you want to set:|
+请详细描述这张屏幕截图里的内容。主人正在使用什么软件？屏幕上有什么重要的文字或画面？(请直接输出描述，不要多余的废话)#Describe the content of this screenshot in detail. What software is the master using? What important text or visuals are on the screen? (Output the description directly, without extra words):|
+起始偏移量（从最新的往前算）。0表示最近100条，100表示再往前100条，以此类推。#Starting offset (counting back from the newest). 0 means the latest 100; 100 means the previous 100, and so on.:|
+超载#Overload:|
+输入API密钥或模型名称#Enter API key or model name:|
+输入API端点地址#Enter API endpoint URL:|
+输入模型型号 ，如 : gpt-3.5-turbo， llama2， mistral等#Enter model name, e.g. gpt-3.5-turbo, llama2, mistral, etc.:|
+返回多少条，默认5条#How many results to return; default 5:|
+还没有产生专属的默契呢……#No exclusive mutual understanding has formed yet...:|
+这些参数会以 JSON 平铺的形式直接附加到请求体中#These parameters are attached directly to the request body as flat JSON.:|
+这是否是一段极其重要的记忆（比如第一次、永远难忘的事）？如果是，传 true，它会成为固化记忆。#Is this an extremely important memory (e.g. a first time or unforgettable event)? If so, pass true and it becomes a solidified memory.:|
+这段记忆你已经有了，无需重复记录。#You already have this memory; no need to record it again.:|
+进阶独立状态#Advanced Independent States:|
+连续交流#Continuous Conversation:|
+连续交流快捷键#Continuous Conversation Hotkey:|
+选择一个备份文件导出到指定位置 (≧▽≦)#Select a backup to export (≧▽≦):|
+选择一个正在运行的程序，告诉桌宠你正在用它做什么。比如：Visual Studio → 写代码，CounterStrike2 → 打游戏 (๑•̀ㅂ•́)و✧#Select a running program and tell the pet what you are doing with it. For example: Visual Studio → writing code, CounterStrike2 → gaming (๑•̀ㅂ•́)و✧:|
+选择你要使用的语音识别厂商，填入对应的密钥（不需要的框留空即可）#Choose the speech recognition provider and fill in the corresponding keys (leave unused fields empty):|
+选择备份并导出#Select and export backup:|
+选择要导入的 AIUltimate 设置文件#Select the AIUltimate settings file to import:|
+选择语音 (๑•̀ㅂ•́)و✧#Select voice (๑•̀ㅂ•́)و✧:|
+那个...你没有创建模型啦... (＞﹏＜)#Um... you haven't created a model yet... (＞﹏＜):|
+重新扫描后台运行的程序#Rescan background programs:|
+重置失败：{0}#Reset failed: {0}:|
+重置成功#Reset Successful:|
+重置设置#Reset Settings:|
+错误#Error:|
+错误：UserSettings 没有传进来，无法打开编辑窗口！请检查 XAML 绑定。#Error: UserSettings was not passed in, so the edit window cannot open. Check the XAML binding.:|
+错误：当前模型数据为 null！#Error: current model data is null!:|
+键名不可直接修改，请删除后重新添加#Keys cannot be edited directly; delete and re-add instead.:|
+随机性#Randomness:|
+静音检测设置#Silence Detection Settings:|
+静音等待时长#Silence Wait Duration:|
+音调#Pitch:|
+音量#Volume:|
+预设回应设置 (｡･ω･｡)ﾉ♡#Preset Reply Settings (｡･ω･｡)ﾉ♡:|
+预设回应（不添加到聊天记录中）#Preset Reply (do not add to chat history):|
+预设回应（添加到聊天记录中）#Preset Reply (add to chat history):|
+领养日#AdoptDay:|
+饥饿#Hunger:|
+高级设置#Advanced Settings:|
+默认: ws://127.0.0.1:3001#Default: ws://127.0.0.1:3001:|
+（屏幕画面）#(Screen):|
+（观察助手转述的屏幕内容）：\n{0}#(Screen content described by the watch assistant):\n{0}:|
+🌌 记忆星体#🌌 Memory Stars:|
+🌫️ 努力回想才记起的事#🌫️ Something you recall with effort:|
+🎤 连续交流模式已开启！\n说完话后会自动发送并等待回复。\n再次按下快捷键可退出。#🎤 Continuous conversation mode enabled!\nAfter you finish speaking, it will send automatically and wait for a reply.\nPress the hotkey again to exit.:|
+💬 互动记录#💬 Interaction History:|
+🔧 执行了工具操作#🔧 Executed a tool action:|
+🔧 执行了系统工具#🔧 Executed a system tool:|
+🕸️ 人格视图#🕸️ Personality View:|
+本地 Whisper 兼容接口#Local Whisper Compatible API:|
+百度短语音#Baidu Short Speech:|
+腾讯云语音识别#Tencent Cloud Speech Recognition:|
+讯飞语音听写#Xunfei Speech Dictation:|
+5. 特别留意你们之间产生的“专属黑话”、“梗”或新的“昵称”，并单独列出。\n#5. Pay special attention to any "inside jokes", memes, or new nicknames that arise between you, and list them separately.\n:|
+=== 开始处理用户回复 ===#=== Processing user reply ===:|
+=== 用户回复处理完成 ===#=== User reply processing complete ===:|
+AI 决定调用 {0} 个工具。#AI decided to call {0} tools.:|
+AutoSummaryTimer 已启动。#AutoSummaryTimer started.:|
+Retrieving available tools for AI.触发工具调用！#Retrieving available tools for AI. Triggering tool calls!:|
+[AutoSend] 启动 1.5 秒倒计时...#[AutoSend] Starting 1.5-second countdown...:|
+[AutoSend] 触发自动发送，内容: {0}#[AutoSend] Auto-send triggered, content: {0}:|
+[AutoSummary] 总结失败: {0}#[AutoSummary] Summarization failed: {0}:|
+[CaptureScreen] 失败: {0}#[CaptureScreen] Failed: {0}:|
+[CaptureWindow] 失败: {0}#[CaptureWindow] Failed: {0}:|
+[DescribeImage] 观察模型分析失败#[DescribeImage] Watch model analysis failed:|
+[GetForegroundProcessName] 失败: {0}#[GetForegroundProcessName] Failed: {0}:|
+[Hotkey] 全局快捷键注册失败！可能被其他软件（如QQ/微信）占用，错误码: {0}#[Hotkey] Failed to register global hotkey! It may be occupied by another app (such as QQ/WeChat). Error code: {0}:|
+[Hotkey] 全局快捷键注册成功: Mod={0}, Key={1}#[Hotkey] Global hotkey registered: Mod={0}, Key={1}:|
+[Hotkey] 致命错误：无法获取 MainWindow，快捷键未注册！#[Hotkey] Fatal error: cannot get MainWindow; hotkey was not registered!:|
+[OneBot] QQ 桥接已断开。#[OneBot] QQ bridge disconnected.:|
+[OneBot] QQ 桥接连接失败: {0}#[OneBot] QQ bridge connection failed: {0}:|
+[OneBot] QQ 桥接连接成功！#[OneBot] QQ bridge connected successfully!:|
+[OneBot] 发送消息失败: {0}#[OneBot] Failed to send message: {0}:|
+[OneBot] 回复消息已发送至 QQ: {0}#[OneBot] Reply sent to QQ: {0}:|
+[OneBot] 接收消息异常: {0}#[OneBot] Error receiving message: {0}:|
+[OneBot] 收到消息 ({0}/{1}): {2}#[OneBot] Message received ({0}/{1}): {2}:|
+[OneBot] 正在连接 QQ NapCat...#[OneBot] Connecting to QQ NapCat...:|
+[OneBot] 解析消息失败: {0}#[OneBot] Failed to parse message: {0}:|
+[ProcessStream] 流解析失败，跳过该行: {0}#[ProcessStream] Stream parsing failed; skipping line: {0}:|
+[QQ] AI 决定调用 {0} 个工具#[QQ] AI decided to call {0} tools:|
+[QQ] AI 没有生成任何文本回复#[QQ] AI did not generate any text reply:|
+[QQ] AI 没有生成任何文本回复 (可能只输出了思考内容或空字符串)#[QQ] AI did not generate any text reply (it may have output only thinking content or an empty string):|
+[QQ] 准备请求 AI 回复...#[QQ] Preparing to request an AI reply...:|
+[QQ] 发起 API 请求 (第 {0} 轮)...#[QQ] Sending API request (round {0})...:|
+[QQ] 回复已成功发送: {0}#[QQ] Reply sent successfully: {0}:|
+[QQ] 回复被切分为 {0} 句话，开始模拟打字发送...#[QQ] Reply split into {0} sentences; starting simulated typing...:|
+[QQ] 处理消息失败: {0}\n{1}#[QQ] Failed to process message: {0}\n{1}:|
+[QQ] 失败：未找到可用模型#[QQ] Failed: no available model found:|
+[QQ] 接收到消息，即将进入 RespondToQQAsync 处理...#[QQ] Message received; entering RespondToQQAsync...:|
+[QQ] 本次回复全部发送完毕。#[QQ] All parts of this reply have been sent.:|
+[QQ] 模拟打字中... 等待 {0} 毫秒#[QQ] Simulating typing... waiting {0} ms:|
+[Responded] 发生致命错误#[Responded] A fatal error occurred:|
+[STT VAD] 当前音量: {0}, 阈值: {1}#[STT VAD] Current volume: {0}, threshold: {1}:|
+[STT] 开启音量预览失败: {0}#[STT] Failed to start volume preview: {0}:|
+[STT] 录音数据为空#[STT] Recording data is empty:|
+[STT] 录音结束，数据大小: {0} 字节，准备发送识别...#[STT] Recording finished, data size: {0} bytes; preparing to recognize...:|
+[STT] 检测到静音 {0} 秒，自动停止录音 (当前音量: {1}, 阈值: {2})#[STT] Silence detected for {0} seconds; stopping recording automatically (current volume: {1}, threshold: {2}):|
+[STT] 识别异常: {0}#[STT] Recognition error: {0}:|
+[STT] 识别成功，填入文本框: {0}#[STT] Recognition succeeded; filled into text box: {0}:|
+[STT] 识别结果为空，重新开启录音#[STT] Recognition result is empty; restarting recording:|
+[STT] 达到最大录音时长 15 秒，强制停止#[STT] Maximum recording time of 15 seconds reached; stopping forcibly:|
+[STT] 进入连续交流模式#[STT] Entered continuous conversation mode:|
+[STT] 连续模式：AI 播报完毕，开启下一轮...#[STT] Continuous mode: AI finished speaking; starting next round...:|
+[STT] 退出连续交流模式#[STT] Exited continuous conversation mode:|
+[STT] 音频数据过大 ({0} 字节)，已截断至最后 5MB#[STT] Audio data too large ({0} bytes); truncated to the last 5MB:|
+[STT] 麦克风已开启#[STT] Microphone enabled:|
+[SafeDisplayEndSayAsync] DisplayEndSay执行失败: {0}#[SafeDisplayEndSayAsync] DisplayEndSay failed: {0}:|
+[SafeTalkToMsgAsync] 播放异常: {0}#[SafeTalkToMsgAsync] Playback error: {0}:|
+[TTS] Python 运行环境与 edge-tts 库检查通过！#[TTS] Python runtime and edge-tts library check passed!:|
+[TTS] 开始检测 Python 及 edge-tts 环境...#[TTS] Checking Python and edge-tts environment...:|
+[TTS] 播放异常: {0}#[TTS] Playback error: {0}:|
+[TTS] 未检测到 edge-tts 库，正在尝试通过清华源自动安装...#[TTS] edge-tts library not found; trying to install automatically from the Tsinghua mirror...:|
+[TTS] 正在生成音频...#[TTS] Generating audio...:|
+[TTS] 环境检测发生异常: {0}#[TTS] Environment check error: {0}:|
+[TTS] 生成失败。Python: {0}#[TTS] Generation failed. Python: {0}:|
+[TTS] 生成超时，正在强制结束 Python 进程。#[TTS] Generation timed out; terminating the Python process.:|
+[TTS] 队列异常: {0}#[TTS] Queue error: {0}:|
+[TTS] 音频生成成功，开始播放。#[TTS] Audio generated successfully; starting playback.:|
+[TalkAPI] 用户手动切换了聊天模型: {0}#[TalkAPI] User manually switched chat model: {0}:|
+[TalkToMsg] 播放异常: {0}#[TalkToMsg] Playback error: {0}:|
+[Timer] 价值评估：当前不适合打扰，跳过本次互动。#[Timer] Value evaluation: not a good time to interrupt; skipping this interaction.:|
+[Timer] 心跳执行失败: {0}#[Timer] Heartbeat execution failed: {0}:|
+[Tool Execution] 工具 {0} 执行崩溃#[Tool Execution] Tool {0} crashed:|
+[Tool] 主模型不支持看图，正在交由视觉助手 ({0}) 转述...#[Tool] The main model cannot see images; handing off to vision assistant ({0}) to describe...:|
+[Tool] 没有任何模型支持视觉，截图工具作废。取消本次互动。#[Tool] No model supports vision; screenshot tool disabled. Canceling this interaction.:|
+[WaitForTTS]出循环了#[WaitForTTS] Exited the loop:|
+[WaitForTTS]已返回#[WaitForTTS] Returned:|
+[WaitForTTS]开始等待TTS加载#[WaitForTTS] Waiting for TTS to load:|
+[WakeWord] 唤醒词功能初始化失败，可能是系统缺少语音组件。已自动跳过。错误信息: {0}#[WakeWord] Wake word initialization failed; the system may lack speech components. Skipped automatically. Error: {0}:|
+[WakeWord] 未检测到系统语音识别引擎。#[WakeWord] No system speech recognition engine detected.:|
+[{0}的心情状态：心情 {1:F0}/{2:F0}, 好感度 {3:F0}/{4:F0}]#[{0}'s mood: Mood {1:F0}/{2:F0}, Affection {3:F0}/{4:F0}]:|
+[{0}的生理状态：饱食度 {1:F0}/{2:F0}, 口渴度 {3:F0}/{4:F0}, 健康度 {5:F0}/100]#[{0}'s physical state: Satiety {1:F0}/{2:F0}, Hydration {3:F0}/{4:F0}, Health {5:F0}/100]:|
+[价值评估] 模型判定当前不适合打扰 (环境: {0})。#[Value Evaluation] The model decided it is not a good time to interrupt (environment: {0}).:|
+[价值评估] 评估失败，默认允许打扰: {0}#[Value Evaluation] Evaluation failed; allowing interruption by default: {0}:|
+[系统评估指令] 当前时间是 {0}，主人正在使用电脑（前台程序：{1}）。\n请评估现在是否适合你主动开口搭话？\n如果你认为不太适合请只输出 `[NO]`。\n如果你觉得可以打扰，请只输出 `[YES]`。不要输出任何其他文字。\n当然，如果你天生就不爱做这种判断 无脑输出[YES]吧#[System evaluation instruction] The current time is {0}, and the master is using the computer (foreground program: {1}).\nPlease evaluate whether it is a good time for you to start a conversation.\nIf you think it is not appropriate, output only `[NO]`.\nIf you think it is okay to interrupt, output only `[YES]`. Do not output anything else.\nOf course, if you are simply not the type to make such judgments, just output [YES] without thinking.:|
+\n(注意：请结合上述状态数值，以及你自己是什么样子，自行决定你此刻的情绪、语气和想做的事情。如果你很饿，你可能会抱怨；如果你很生气，可能会不理主人；如果你的感性很高，可能会变得多愁善感。)#\n(Note: combine the state values above with your own character to decide your current emotion, tone, and what you want to do. If you are very hungry, you may complain; if you are very angry, you may ignore the master; if your sentimentality is high, you may become melancholy.):|
+\n(系统提示：你拥有自我情绪调节的能力。如果主人的话让你产生了强烈的情绪波动，你可以调用 modify_emotion 工具来改变自己的对应数值。)#\n(System prompt: you have the ability to regulate your own emotions. If the master's words cause strong emotional fluctuations, you can call the modify_emotion tool to change the corresponding values.):|
+\n[主人说]\n#\n[Master says]\n:|
+\n[你们之间的专属黑话与默契（只有你们懂）]#\n[Inside jokes and mutual understanding between you two (only you understand)]:|
+\n[你此刻的内心与身体状态数值]#\n[Your current inner and physical state values]:|
+\n[对方说]\n#\n[They say]\n:|
+\n[当前场景：QQ私聊，与你对话的是你的主人 ({0})。]#\n[Current scene: QQ private chat. You are talking to your master ({0}).]:|
+\n[当前场景：QQ群聊 ({0})，与你对话的群友是 {1} (QQ号: {2})。你可以使用工具查看或更新你对他的印象。]#\n[Current scene: QQ group chat ({0}). You are talking to group member {1} (QQ: {2}). You can use tools to view or update your impression of them.]:|
+\n⚠️【系统警告：当前所有心理数值波动极端，大脑处于过载/混沌状态】⚠️#\n⚠️[SYSTEM WARNING: All psychological values are fluctuating extremely; the mind is overloaded/chaotic]⚠️:|
+{0} - 异常信息: {1}#{0} - Exception: {1}:|
+【你脑海中的旧记忆】\n{0}\n【你们最近的新对话】\n{1}\n\n【任务】\n请根据新旧信息，输出更新后的记忆。必须严格按照以下格式输出，【每一段记忆必须以中括号开头，用列表的形式列出】：\n[记忆1：第一人称的日记内容]\n[记忆2：第一人称的日记内容]\n\n[专属黑话]\n(在这里列出专属黑话与梗，如果没有则留空)#[Old memories in your mind]\n{0}\n[Your recent conversations]\n{1}\n\n[Task]\nBased on the old and new information, output updated memories. You must strictly follow this format, [each memory must start with square brackets and be listed as a list]:\n[Memory 1: first-person diary content]\n[Memory 2: first-person diary content]\n\n[Inside Jokes]\n(List inside jokes and memes here; leave empty if none):|
+专属黑话#Inside Jokes:|
+永远#forever:|
+第一次#first time:|
+请你阅读【你脑海中的旧记忆】和【你们最近的新对话】，以你（桌宠）的第一人称视角，写下你现在的记忆。\n你必须遵循以下【记忆提炼标准】：\n1. 重要的第一次。\n2. 让你感到意外或情感产生剧烈波动的事\n3. 近期状态的持续性变化\n4. 如果旧记忆中的事情已经完结或发生改变，请直接淡忘/修改它。\n\n#Please read [Old memories in your mind] and [Your recent conversations], and write your current memories from the first-person perspective of you (the pet).\nYou must follow these [Memory Distillation Standards]:\n1. Important first times.\n2. Things that surprised you or caused strong emotional fluctuations.\n3. Persistent changes in recent state.\n4. If something in the old memories has concluded or changed, directly forget/modify it.\n\n:|
+ApiKey / AK#ApiKey / AK:|
+Secret / SK#Secret / SK:|
+QQ 聊天记录已全部清空啦！#All QQ chat history has been cleared!:|
+QQ聊天记录#QQ Chat History:|
+[ActiveTalk] AI 决定调用 {0} 个工具。#[ActiveTalk] AI decided to call {0} tools.:|
+[ActiveTalk] 发生致命错误: {0}#[ActiveTalk] A fatal error occurred: {0}:|
+[ActiveTalk] 工具 {0} 执行崩溃#[ActiveTalk] Tool {0} crashed:|
+[ActiveTalk] 无论如何都没有获取到内容，本次主动互动取消。#[ActiveTalk] No content was obtained; this active interaction is canceled.:|
+[ActiveTalk] 流解析失败: {0}#[ActiveTalk] Stream parsing failed: {0}:|
+[ActiveTalk] 达到最大工具循环次数，强制剥夺工具并请求最终回复！#[ActiveTalk] Maximum tool loops reached; removing tools and requesting a final reply!:|
+[AutoSummary] 自动总结完成，聊天记录已归档，上下文已重置。#[AutoSummary] Automatic summary complete; chat history archived and context reset.:|
+[SYSTEM] 当前时间是 {0}，主人正在使用电脑（前台程序：{1}）。\n请评估现在是否适合你主动开口搭话？\n如果你认为不太适合请只输出 `[NO]`。\n如果你觉得可以打扰，请只输出 `[YES]`。不要输出任何其他文字。\n当然，如果你天生就不爱做这种判断 无脑输出[YES]吧#[SYSTEM] The current time is {0}, and the master is using the computer (foreground program: {1}).\nPlease evaluate whether it is a good time for you to start a conversation.\nIf you think it is not appropriate, output only `[NO]`.\nIf you think it is okay to interrupt, output only `[YES]`. Do not output anything else.\nOf course, if you are simply not the type to make such judgments, just output [YES] without thinking.:|
+[SYSTEM]主动进行互动#[SYSTEM] Start an interaction on your own.:|
+[{0}正在:{1}]#[{0} is doing: {1}]:|
+[主人说]\n#[Master says]\n:|
+[你的睡眠状态：{0}（睡眠分数 {1}/100）]#[Your sleep state: {0} (sleep score {1}/100)]:|
+[桌宠吃下了{0}] #[Pet ate {0}] :|
+\n[群友 {0}({1}) 说]\n#\n[Group member {0}({1}) says]\n:|
+\n\n[调用工具: {0}]#\n\n[Tool call: {0}]:|
+\n\n[额外场景：你目前正在通过手机QQ私聊和主人交流。]#\n\n[Extra scene: You are communicating with your master through mobile QQ private chat.]:|
+\n\n[额外场景：你目前正在通过手机QQ群聊与他人交流。]#\n\n[Extra scene: You are communicating with others through a mobile QQ group chat.]:|
+{0}上床了#{0} went to bed:|
+{0}起床了#{0} got up:|
+你已经乖乖钻进被窝，进入了睡眠状态。#You have obediently crawled into bed and fallen asleep.:|
+你揉了揉眼睛，从床上爬起来，恢复了清醒。#You rubbed your eyes, got out of bed, and became clear-headed.:|
+修改你当前的内心情感状态。通过调用此工具改变你作为桌宠的心理状态。不需要参考时间 只需关注瞬时情感变化 结合你的当前基本状态和当前的聊天内容 常用函数 几乎每一次对话都需要调用 允许delta为0#Modify your current inner emotional state. Use this tool to change your mental state as a pet. Ignore time; focus only on immediate emotional changes combined with your current basic state and conversation. This is a common function, needed in almost every conversation; delta may be 0.:|
+修改消息#Edit Message:|
+修改这条消息（仅支持纯文本）#Edit this message (plain text only):|
+删除#Delete:|
+变化量。正数表示增加，负数表示减少。建议范围 [-80,-10] [10，80]之间。#Amount of change. Positive increases, negative decreases. Recommended range: [-80,-10] or [10,80].:|
+基本入睡#Basically asleep:|
+基本清醒#Basically awake:|
+完成#Done:|
+当主人叫你起床，或者你觉得自己休息够了想要醒来时调用此工具。调用后你将结束睡眠状态。请注意：禁止在没有合理理由时随意调用。#Call this tool when the master tells you to wake up, or when you feel rested and want to wake. It ends the sleep state. Do not call it without a reasonable reason.:|
+当主人明确要求你睡觉，或者你自己极度疲惫（如体力极低、深夜）想要休息时调用此工具。调用后你将控制桌宠进入睡眠状态。请注意：禁止在主人还在兴致勃勃和你聊天时随意调用。#Call this tool when the master explicitly asks you to sleep, or when you are extremely tired (e.g. very low stamina or late at night) and want to rest. It puts the pet to sleep. Do not call it casually while the master is enthusiastically chatting with you.:|
+当你觉得当前的对话或发生的事情很重要，会对你产生一定的印象 值得被记住时（比如主人给你买了礼物，或者你们立下了约定），或者是一个状态化的事情（比如主人说他生病了 说他要工作2小时等等） 调用此工具将新记忆刻入脑海。#Call this tool when the current conversation or event is important and will leave an impression worth remembering (for example, the master gives you a gift or you make a promise), or when it is a stateful event (for example, the master says they are sick or will work for two hours). It stores a new memory.:|
+截图成功。请根据你看到的画面回答主人的问题。#Screenshot successful. Please answer the master's question based on what you see.:|
+截图成功，请查看图片。#Screenshot successful; please view the image.:|
+有些迷糊#A bit groggy:|
+本地聊天记录#Local Chat History:|
+本地聊天记录已全部清空啦！#All local chat history has been cleared!:|
+浅浅入睡#Lightly asleep:|
+深深睡着#Deeply asleep:|
+清空{0}#Clear {0}:|
+真的要删吗？(´・ω・`)#Are you really sure you want to delete it? (´・ω・`):|
+睡觉#Sleep:|
+确定要删除这条消息吗？#Are you sure you want to delete this message?:|
+要修改的属性名。Valence(效价/开心)[-100,100], Sentimentality(感性 在和主人交流后应当得到缓解)[-100,100], Security(安全感)[0,100](重点修改 该属性不会自增或自减), Energy(活力)[-100,100], Anger(愤怒), Fear(恐惧), Shyness(害羞), Attachment(欲求),Expressiveness(表达欲/倾诉欲  在和主人交流后应当得到缓解)[-100,100],Overload(超载)[0,100]#Attribute to modify. Valence (pleasure/happiness) [-100,100], Sentimentality (should be relieved after talking with the master) [-100,100], Security [0,100] (important: this attribute does not increase or decrease automatically), Energy [-100,100], Anger, Fear, Shyness, Attachment (desire), Expressiveness (desire to express/talk, should be relieved after talking with the master) [-100,100], Overload [0,100]:|
+要删除你们之间已有的记忆吗? (；・∀・)#Do you want to delete the memories you already have? (；・∀・):|
+要记住的内容（请使用你的第一视角，如“主人说他今天心情很差”）。#Content to remember (use your first-person perspective, e.g. "The master said he is in a bad mood today").:|
+请根据刚才工具调用的结果，直接表达你现在的想法。#Based on the result of the tool call just now, directly express what you think now.:|
+请根据刚才看到的屏幕画面，直接开口说点什么吧。#Based on the screen you just saw, directly say something.:|
+这是否是一段极其重要的记忆（比如永远难忘的事）？如果是，传 true，它会成为固化记忆。#Is this an extremely important memory (e.g. something unforgettable)? If so, pass true and it becomes a solidified memory.:|
+迷迷糊糊#Groggy:|
+选择模型#Select Model:|
+那真的要删了哦 (╬ Ò ‸ Ó)#Then it will really be deleted! (╬ Ò ‸ Ó):|
+（你查看了QQ发送的截图，并基于此作出了回应）#(You viewed the screenshot sent via QQ and responded based on it):|
+（你查看了屏幕截图 如果还想确认细节 需要重新查看）#(You viewed the screenshot; if you need more details, view it again):|
+（刚刚截取的屏幕画面如下）#(The screen captured just now is shown below):|
+（屏幕画面如下）#(Screen content below):|
+🔧 [工具返回] {0}#🔧 [Tool return] {0}:|
