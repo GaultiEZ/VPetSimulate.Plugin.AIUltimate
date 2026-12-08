@@ -1,4 +1,4 @@
-# **VPet.AIUltimate 入门指南**[AI生成 我懒得写 嘻嘻]
+# **VPet.AIUltimate 入门指南**[该指南AI生成 我懒得写 嘻嘻]
 
 ## 项目介绍
 
@@ -37,7 +37,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3558531534
 
 AIUltimate:
 
-
+代码存在一定程度的AI辅助 大多数工具类由AI生成 但基本构思和核心架构手搓实现 请酌情看待
 
 ## 一、安装前准备
 
